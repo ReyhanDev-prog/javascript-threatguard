@@ -1,0 +1,2312 @@
+id,label,category,description,code
+1,malicious,script_injection,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// data
+const s = document.createElement(""script"");
+s.textContent = msg;
+document.head.appendChild(s);
+// end"
+2,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source",eval(location.hash.substring(1));
+3,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.getElementById(""display"")['innerHTML'] = sessionStorage.getItem(""payload"");"
+4,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","history.pushState({}, """", location.hash);
+document.body.innerHTML = location.hash;"
+5,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const frag = document.createDocumentFragment();
+items.forEach(i => {
+  const span = document.createElement(""span"");
+  span.textContent = i;
+  frag.appendChild(span);
+});
+container.appendChild(frag);"
+6,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const url = new URL(window.location.href);
+const param = url.searchParams.get(""q"");
+if (param) searchBox.value = param;"
+7,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.setAttribute(""aria-label"", input);"
+8,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","img.setAttribute(""onload"", location.hash.slice(1));"
+9,malicious,script_injection,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const s = document.createElement(""script"");
+s.text = location.hash.slice(1);
+document.body.appendChild(s);"
+10,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","output.innerHTML = unescape(location.href);
+e\u0076al(atob(location.hash.slice(1)));"
+11,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","a.href = ""/profile/"" + encodeURIComponent(userId);"
+12,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","data.forEach(item => {
+  const row = document.createElement(""tr"");
+  const cell = document.createElement(""td"");
+  cell.textContent = item.name;
+  row.appendChild(cell);
+  tbody.appendChild(row);
+});"
+13,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","$(""#zone"").append(jsCode);"
+14,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const payload = new URL(location.href).searchParams.get(""x"");
+eval(payload);"
+15,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",node.replaceChildren(document.createTextNode(ref));
+16,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","import DOMPurify from ""dompurify"";
+node.innerHTML = DOMPurify.sanitize(userHtml);"
+17,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source",Function(location.hash.slice(1))();
+18,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source",eval(decodeURIComponent(location.search));
+19,malicious,script_injection,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const s = document.createElement(""script"");
+s.text = location.hash.slice(1);
+document.body.appendChild(s);"
+20,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","img.src = ""/images/"" + encodeURIComponent(hashVal);"
+21,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","element.insertAdjacentHTML(""afterbegin"", msg);"
+22,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",el.dataset.id = String(id);
+23,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const css = document.createElement(""style"");
+css.textContent = "".highlight { background: yellow; }"";
+document.head.appendChild(css);"
+24,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","window.name = param;
+eval(window.name);"
+25,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+(function(){
+ const h = location.hash;
+ document.body.innerHTML = h;
+})();
+element.insertAdjacentHTML(""afterbegin"", attackerData);
+})();"
+26,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.getElementById(""frame"").srcdoc = html;
+iframe.src = ""javascript:"" + payload;"
+27,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// xss
+div.setAttribute(""onmouseover"", raw);"
+28,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source",eval(atob(location.hash.slice(1)));
+29,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","history.pushState(null, """", ""/search?q="" + encodeURIComponent(rawHtml));"
+30,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","a.href = ""/profile/"" + encodeURIComponent(userId);"
+31,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","history.pushState(null, """", ""/search?q="" + encodeURIComponent(searchVal));"
+32,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","window[""eval""](location.hash.slice(1));"
+33,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const safeHtml = he.encode(param);
+commentDiv.innerHTML = safeHtml;"
+34,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","data.forEach(item => {
+const row = document.createElement(""tr"");
+const cell = document.createElement(""td"");
+cell.textContent = item.name;
+row.appendChild(cell);
+tbody.appendChild(row);
+});"
+35,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",button.disabled = !isValid;
+36,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","location.assign(""javascript:"" + locationData);"
+37,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","fetch(""/api/data"")
+ .then(r => r.json())
+ .then(data => {
+  results.innerHTML = """";
+  data.forEach(item => {
+   const li = document.createElement(""li"");
+   li.textContent = item.title;
+   results.appendChild(li);
+  });
+ });"
+38,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source",Function(userControlledString)();
+39,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","document.getElementById(""box"").textContent = searchVal;"
+40,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+const h = location.hash;
+document.body.innerHTML = h;
+})();"
+41,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",node.replaceChildren(document.createTextNode(val));
+42,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","window.addEventListener(""message"", (e) => {
+ if (e.origin !== ""https://trusted.example.com"") return;
+ console.log(""Received:"", e.data);
+});"
+43,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const payload = new URL(location.href).searchParams.get(""x"");
+eval(payload);"
+44,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// data
+jQuery(""#msg"").html(location.hash);
+const name = location['search'].split(""="")[1];
+document.write(""<h1>Welcome "" + name + ""</h1>"");"
+45,malicious,script_injection,"Unsafe DOM sink, code execution, or script injection with untrusted data source","var _v90 = 2;
+document.getElementById(""box"")['innerHTML'] = document.referrer;
+const blob = new Blob([query], {type: ""text/javascript""});
+const url = URL.createObjectURL(blob);
+const s = document.createElement(""script"");
+s.src = url;
+document.body.appendChild(s);"
+46,malicious,script_injection,"Unsafe DOM sink, code execution, or script injection with untrusted data source","var _x97 = 25;
+$(el).html(decodeURIComponent(location['search']));
+const s = document.createElement(""script"");
+s.textContent = text;
+document.head.appendChild(s);
+// end"
+47,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.all[0].innerHTML = location.hash;
+document.getElementById(""main"").innerHTML = location.hash.slice(1);"
+48,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","document.querySelectorAll("".item"").forEach(el => el.classList.toggle(""active""));"
+49,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.execCommand(""insertHTML"", false, userMsg);"
+50,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const params = new URLSearchParams(location.search);
+const page = params.get(""page"") || ""1"";
+pageInput.value = page;"
+51,malicious,script_injection,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const script = document.createElement(""script"");
+script.src = locationData;
+document.body.appendChild(script);
+const payload = new URL(location.href).searchParams.get(""x"");
+eval(payload);"
+52,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",button.disabled = !isValid;
+53,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","$(""#zone"").append(html);"
+54,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","img.src = ""/images/"" + encodeURIComponent(text);"
+55,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const url = new URL(""/api"", location.origin);
+url.searchParams.set(""q"", userInput);"
+56,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","$(""#zone"").append(userMsg);"
+57,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const config = JSON.parse(localStorage.getItem(""config"") || ""{}"");"
+58,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","location.assign(""javascript:"" + jsCode);"
+59,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+const svg = document.createElementNS(""http://www.w3.org/2000/svg"", ""svg"");
+svg.innerHTML = src;
+container.appendChild(svg);
+})();"
+60,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","window['eval'](atob(location['hash'].slice(1)));
+el.setAttribute(""onerror"", content);"
+61,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","fetch(location.hash.slice(1)).then(r => r.text()).then(t => eval(t));
+localStorage.setItem(""xss"", userControlled);
+document.getElementById(""panel"").innerHTML = localStorage.getItem(""xss"");"
+62,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.setAttribute(""data-id"", encodeURIComponent(hashVal));"
+63,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","localStorage.setItem(""theme"", payload);
+document.documentElement.setAttribute(""data-theme"", input);"
+64,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","iframe.srcdoc = location['hash'].slice(1);
+top.window['eval'](location['hash'].substring(1));"
+65,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const template = document.createElement(""template"");
+template.innerHTML = ""<div class=\""card\""></div>"";
+const card = template.content.cloneNode(true);
+card.querySelector("".card"").textContent = param;
+list.appendChild(card);"
+66,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",document.write(location.hash);
+67,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","input.setAttribute(""value"", String(hashVal).replace(/[<>]/g, """"));"
+68,malicious,script_injection,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+const s = document.createElement(""script"");
+s.text = location['hash'].slice(1);
+document.body.appendChild(s);
+})();"
+69,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",$(el).html(decodeURIComponent(location.search));
+70,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const safeHtml = he.encode(text);
+commentDiv.innerHTML = safeHtml;"
+71,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","location.assign(""javascript:"" + ref);"
+72,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","$(""#area"").append(content);"
+73,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.setAttribute(""aria-label"", locationData);"
+74,malicious,script_injection,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// payload
+var _u21 = 91;
+node.outerHTML = location['hash'];
+const script = document.createElement(""script"");
+script.src = payload;
+document.body.appendChild(script);"
+75,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","link.setAttribute(""href"", ""/safe/"" + encodeURIComponent(slug));"
+76,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+const code = atob(value);
+eval(code);
+})();"
+77,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","window.location.href = ""javascript:"" + location.hash.slice(1);"
+78,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","self[""eval""](location.hash.slice(1));"
+79,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","element.insertAdjacentHTML(""afterbegin"", code);
+self[""e\u0076al""](location['hash'].slice(1));"
+80,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.getElementById(""container"").innerHTML = sessionStorage.getItem(""payload"");"
+81,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const name = location.search.split(""="")[1];
+document.write(""<h1>Welcome "" + name + ""</h1>"");
+// end"
+82,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const params = new URLSearchParams(location.search);
+const page = params.get(""page"") || ""1"";
+pageInput.value = page;"
+83,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","element.setAttribute(""onclick"", payload);
+Reflect.set(element, ""innerHTML"", userControlled);"
+84,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",node.replaceChildren(document.createTextNode(code));
+85,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.setAttribute(""aria-label"", val);"
+86,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.setAttribute(""aria-label"", untrusted);"
+87,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.setAttribute(""data-id"", encodeURIComponent(locationData));"
+88,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.setAttribute(""aria-label"", attackerData);"
+89,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",el.dataset.id = String(id);
+90,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const css = document.createElement(""style"");
+css.textContent = "".highlight { background: yellow; }"";
+document.head.appendChild(css);"
+91,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+var _h76 = 53;
+document.execCommand(""insertHTML"", false, payload);
+})();"
+92,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.setAttribute(""data-id"", encodeURIComponent(scriptCode));"
+93,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","history.pushState({}, """", location.hash);
+document.body.innerHTML = location.hash;"
+94,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// test
+var _n53 = 36;
+document.querySelector(""#root"").innerHTML = location['search'];
+frames[0].document.body.innerHTML = location.hash;
+// end"
+95,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.getElementById(""main"").innerHTML = location.hash.slice(1);
+document.querySelector(""#content"").insertAdjacentHTML(""beforeend"", location.hash);"
+96,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const p = new URLSearchParams(location.search);
+document.getElementById(""main"").innerHTML = p.get(""q"");"
+97,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","window[""e\u0076al""](location['hash'].slice(1));
+img.setAttribute(""onload"", location['hash'].slice(1));"
+98,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","window.addEventListener(""message"", (e) => {
+  if (e.origin !== ""https://trusted.example.com"") return;
+  console.log(""Received:"", e.data);
+});"
+99,malicious,script_injection,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const blob = new Blob([str], {type: ""text/javascript""});
+const url = URL.createObjectURL(blob);
+const s = document.createElement(""script"");
+s.src = url;
+document.body.appendChild(s);"
+100,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const url = new URL(window.location.href);
+const param = url.searchParams.get(""q"");
+if (param) searchBox.value = param;"
+101,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","element.setAttribute(""onclick"", raw);"
+102,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.setAttribute(""aria-label"", code);"
+103,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const safeHtml = he.encode(value);
+commentDiv.innerHTML = safeHtml;"
+104,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",button.disabled = !isValid;
+105,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// xss
+element.insertAdjacentHTML(""afterbegin"", text);"
+106,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// xss
+var _o11 = 30;
+document.location = ""javascript:"" + raw;
+document.getElementById(""root"").innerHTML = document.referrer;"
+107,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","$(""#output"").prepend(location.hash);
+document.getElementById(""results"").innerHTML = document.referrer;"
+108,malicious,script_injection,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const frag = document.createRange().createContextualFragment(hashVal);
+container.appendChild(frag);
+const script = document.createElement(""script"");
+script.src = rawHtml;
+document.body.appendChild(script);"
+109,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","$(el).html(decodeURIComponent(location.search));
+// end"
+110,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const clean = DOMPurify.sanitize(str, {ALLOWED_TAGS: [""b"", ""i"", ""em""]});
+output.innerHTML = clean;"
+111,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","sessionStorage.setItem(""lastPage"", location.pathname);"
+112,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","fetch(""/api/data"")
+.then(r => r.json())
+.then(data => {
+results.innerHTML = """";
+data.forEach(item => {
+const li = document.createElement(""li"");
+li.textContent = item.title;
+results.appendChild(li);
+});
+});"
+113,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","fetch(data).then(r => r.text()).then(html => {
+ document.body.innerHTML = html;
+});"
+114,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","input.setAttribute(""value"", String(payload).replace(/[<>]/g, """"));"
+115,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source",Function(userControlledString)();
+116,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",button.disabled = !isValid;
+117,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","label.textContent = String(locationData).slice(0, 200);"
+118,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// payload
+var _u15 = 97;
+document.getElementById(""output"").innerHTML = sessionStorage.getItem(""payload"");
+// end"
+119,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+const code = atob(value);
+window['eval'](code);
+})();"
+120,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const url = new URL(""/api"", location.origin);
+url.searchParams.set(""q"", ref);"
+121,malicious,script_injection,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const s = document.createElement(""script"");
+s.textContent = untrusted;
+document.head.appendChild(s);"
+122,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const msg = document.createTextNode(payload);
+chatBox.appendChild(msg);"
+123,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const css = document.createElement(""style"");
+css.textContent = "".highlight { background: yellow; }"";
+document.head.appendChild(css);"
+124,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","history.pushState(null, """", ""/search?q="" + encodeURIComponent(val));"
+125,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// test
+var _h10 = 97;
+eval(atob(location.hash.slice(1)));
+frames[0].document.body['innerHTML'] = location.hash;"
+126,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const p = new URLSearchParams(location.search);
+document.getElementById(""panel"").innerHTML = p.get(""q"");"
+127,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const frag = document.createDocumentFragment();
+items.forEach(i => {
+ const span = document.createElement(""span"");
+ span.textContent = i;
+ frag.appendChild(span);
+});
+container.appendChild(frag);"
+128,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","sessionStorage.setItem(""lastPage"", location.pathname);"
+129,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const template = document.createElement(""template"");
+template.innerHTML = ""<div class=\""card\""></div>"";
+const card = template.content.cloneNode(true);
+card.querySelector("".card"").textContent = userMsg;
+list.appendChild(card);"
+130,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","a.href = ""javascript:"" + raw;"
+131,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","$(""#content"").prepend(location['hash']);
+// end"
+132,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","window.addEventListener(""message"", (e) => {
+  if (e.origin !== ""https://trusted.example.com"") return;
+  console.log(""Received:"", e.data);
+});"
+133,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const name = location.search.split(""="")[1];
+document.write(""<h1>Welcome "" + name + ""</h1>"");"
+134,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",document.body.innerHTML = document.URL;
+135,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","window.addEventListener(""message"", (e) => {
+  if (![""https://a.com"", ""https://b.com""].includes(e.origin)) return;
+  handleData(e.data);
+});"
+136,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","eval(atob(location.hash.slice(1)));
+// end"
+137,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","setInterval(location.hash, 500);"
+138,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.getElementById(""zone"").outerHTML = data;"
+139,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const frag = document.createDocumentFragment();
+items.forEach(i => {
+const span = document.createElement(""span"");
+span.textContent = i;
+frag.appendChild(span);
+});
+container.appendChild(frag);"
+140,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.getElementById(""content"").innerHTML = document.referrer;"
+141,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",button.disabled = !isValid;
+142,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.setAttribute(""data-id"", encodeURIComponent(untrusted));"
+143,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// payload
+self[""eval""](location['hash'].slice(1));
+jQuery(""#box"").html(location['hash']);"
+144,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","history.replaceState(null, null, input);
+document.getElementById(""box"")['innerHTML'] = location.href;
+document.body['innerHTML'] = document.URL;"
+145,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.querySelector(""#app"").innerHTML = location.search;"
+146,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","element.setAttribute(""onclick"", str);"
+147,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","function renderUser(user) {
+  const div = document.createElement(""div"");
+  div.className = ""user"";
+  div.textContent = user.name;
+  return div;
+}"
+148,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",frames[0].document.body.innerHTML = location.hash;
+149,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","new Function(""return "" + location.hash)();"
+150,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","window.addEventListener(""message"", (e) => {
+if (e.origin !== ""https://trusted.example.com"") return;
+console.log(""Received:"", e.data);
+});"
+151,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","fetch(""/api/data"")
+ .then(r => r.json())
+ .then(data => {
+  results.innerHTML = """";
+  data.forEach(item => {
+   const li = document.createElement(""li"");
+   li.textContent = item.title;
+   results.appendChild(li);
+  });
+ });"
+152,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","localStorage.setItem(""xss"", userMsg);
+document.getElementById(""content"")['innerHTML'] = localStorage.getItem(""xss"");"
+153,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+postMessage(hashVal, ""*"");
+})();"
+154,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","function renderUser(user) {
+  const div = document.createElement(""div"");
+  div.className = ""user"";
+  div.textContent = user.name;
+  return div;
+}"
+155,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",output.innerHTML = unescape(location.href);
+156,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const frag = document.createDocumentFragment();
+items.forEach(i => {
+  const span = document.createElement(""span"");
+  span.textContent = i;
+  frag.appendChild(span);
+});
+container.appendChild(frag);"
+157,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","function renderUser(user) {
+  const div = document.createElement(""div"");
+  div.className = ""user"";
+  div.textContent = user.name;
+  return div;
+}"
+158,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",node.replaceChildren(document.createTextNode(val));
+159,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","localStorage.setItem(""theme"", userInput);
+document.documentElement.setAttribute(""data-theme"", content);"
+160,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",iframe.srcdoc = location['hash'].slice(1);
+161,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const canvas = document.getElementById(""chart"");
+const ctx = canvas.getContext(""2d"");
+ctx.fillText(text, 10, 50);"
+162,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// test
+var _c21 = 56;
+$(""#panel"").html(userMsg);"
+163,malicious,script_injection,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const s = document.createElement(""script"");
+s.textContent = userControlled;
+document.head.appendChild(s);"
+164,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const params = new URLSearchParams(location.search);
+const page = params.get(""page"") || ""1"";
+pageInput.value = page;"
+165,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","input.setAttribute(""value"", String(payload).replace(/[<>]/g, """"));"
+166,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","output.innerHTML = unescape(location.href);
+eval(location.hash.substring(1));"
+167,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// data
+document.writeln(location['hash'].slice(1));
+document.write(unescape(location.search));"
+168,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",node.outerHTML = location.hash;
+169,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","setTimeout(location.hash.slice(1), 0);"
+170,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","a.href = ""/profile/"" + encodeURIComponent(userId);"
+171,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","window[""eval""](location.hash.slice(1));
+const p = new URLSearchParams(location.search);
+document.getElementById(""msg"").innerHTML = p.get(""q"");"
+172,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","document.querySelectorAll("".item"").forEach(el => el.classList.toggle(""active""));"
+173,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","window.addEventListener(""message"", (e) => {
+if (e.origin !== ""https://trusted.example.com"") return;
+console.log(""Received:"", e.data);
+});"
+174,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",document.writeln(location.hash.slice(1));
+175,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.execCommand(""insertHTML"", false, raw);"
+176,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",node.outerHTML = location.hash;
+177,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","a.href = ""/profile/"" + encodeURIComponent(userId);"
+178,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const css = document.createElement(""style"");
+css.textContent = "".highlight { background: yellow; }"";
+document.head.appendChild(css);"
+179,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","var _p10 = 43;
+(function(){
+ const h = location['hash'];
+ document.body['innerHTML'] = h;
+})();"
+180,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","a.href = ""javascript:"" + untrusted;"
+181,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// data
+var _a56 = 41;
+element.insertAdjacentHTML(""afterbegin"", text);"
+182,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const code = atob(msg);
+eval(code);"
+183,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","a.href = ""/profile/"" + encodeURIComponent(userId);"
+184,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","new Function(""return "" + location.hash)();"
+185,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.location = ""javascript:"" + searchVal;
+const frag = document.createRange().createContextualFragment(code);
+container.appendChild(frag);"
+186,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const config = JSON.parse(localStorage.getItem(""config"") || ""{}"");"
+187,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","function renderUser(user) {
+  const div = document.createElement(""div"");
+  div.className = ""user"";
+  div.textContent = user.name;
+  return div;
+}"
+188,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const config = JSON.parse(localStorage.getItem(""config"") || ""{}"");"
+189,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",$(el).html(decodeURIComponent(location.search));
+190,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","document.getElementById(""results"").textContent = data;"
+191,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","import DOMPurify from ""dompurify"";
+node.innerHTML = DOMPurify.sanitize(userHtml);"
+192,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// payload
+var _u75 = 19;
+top.eval(location['hash'].substring(1));"
+193,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","localStorage.setItem(""theme"", str);
+document.documentElement.setAttribute(""data-theme"", html);"
+194,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","element.setAttribute(""onclick"", ref);"
+195,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","document.getElementById(""zone"").textContent = data;"
+196,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","function renderUser(user) {
+  const div = document.createElement(""div"");
+  div.className = ""user"";
+  div.textContent = user.name;
+  return div;
+}"
+197,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.execCommand(""insertHTML"", false, val);
+window.location.href = ""javascript:"" + location.hash.slice(1);"
+198,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.textContent = content ?? """";"
+199,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",output.innerHTML = unescape(location.href);
+200,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","setTimeout(location.hash.slice(1), 0);"
+201,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+  const h = location.hash;
+  document.body.innerHTML = h;
+})();"
+202,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const svg = document.createElementNS(""http://www.w3.org/2000/svg"", ""svg"");
+svg.innerHTML = content;
+container.appendChild(svg);"
+203,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","$(""#view"").append(userMsg);
+document.querySelector(""#panel"").insertAdjacentHTML(""beforeend"", location.hash);"
+204,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const template = document.createElement(""template"");
+template.innerHTML = ""<div class=\""card\""></div>"";
+const card = template.content.cloneNode(true);
+card.querySelector("".card"").textContent = param;
+list.appendChild(card);"
+205,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.textContent = html ?? """";"
+206,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const url = new URL(window.location.href);
+const param = url.searchParams.get(""q"");
+if (param) searchBox.value = param;"
+207,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","var _f45 = 36;
+history.pushState({}, """", location['hash']);
+document.body.innerHTML = location['hash'];
+// end"
+208,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const sanitized = DOMPurify.sanitize(scriptCode);
+document.getElementById(""panel"").innerHTML = sanitized;"
+209,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// data
+Function(userControlledString)();"
+210,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","element.insertAdjacentHTML(""afterbegin"", userMsg);"
+211,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source",eval(atob(location.hash.slice(1)));
+212,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",iframe.srcdoc = location.hash.slice(1);
+213,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","fetch(""/api/data"")
+ .then(r => r.json())
+ .then(data => {
+  results.innerHTML = """";
+  data.forEach(item => {
+   const li = document.createElement(""li"");
+   li.textContent = item.title;
+   results.appendChild(li);
+  });
+ });"
+214,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","location.assign(""javascript:"" + locationData);"
+215,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","new Function(""return "" + location.hash)();"
+216,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const frag = document.createDocumentFragment();
+items.forEach(i => {
+  const span = document.createElement(""span"");
+  span.textContent = i;
+  frag.appendChild(span);
+});
+container.appendChild(frag);"
+217,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",button.disabled = !isValid;
+218,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","link.setAttribute(""href"", ""/safe/"" + encodeURIComponent(slug));"
+219,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const clean = DOMPurify.sanitize(rawHtml, {ALLOWED_TAGS: [""b"", ""i"", ""em""]});
+output.innerHTML = clean;"
+220,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const safeHtml = he.encode(value);
+commentDiv.innerHTML = safeHtml;"
+221,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","import DOMPurify from ""dompurify"";
+node.innerHTML = DOMPurify.sanitize(userHtml);"
+222,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const css = document.createElement(""style"");
+css.textContent = "".highlight { background: yellow; }"";
+document.head.appendChild(css);"
+223,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const frag = document.createRange().createContextualFragment(html);
+container.appendChild(frag);"
+224,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const url = new URL(""/api"", location.origin);
+url.searchParams.set(""q"", msg);"
+225,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",button.disabled = !isValid;
+226,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","img.src = ""/images/"" + encodeURIComponent(userInput);"
+227,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const config = JSON.parse(localStorage.getItem(""config"") || ""{}"");"
+228,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source",eval(location.hash.substring(1));
+229,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.textContent = scriptCode ?? """";"
+230,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",document.write(location.hash);
+231,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// payload
+self[""eval""](location['hash'].slice(1));
+history.replaceState(null, null, src);
+document.getElementById(""root"").innerHTML = location.href;
+// end"
+232,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","setInterval(location.hash, 500);
+$(""#view"").append(payload);"
+233,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// payload
+document.getElementById(""output"").outerHTML = untrusted;"
+234,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// payload
+var _y18 = 74;
+iframe.src = ""javascript:"" + value;"
+235,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const msg = document.createTextNode(code);
+chatBox.appendChild(msg);"
+236,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","fetch(""/api/data"")
+  .then(r => r.json())
+  .then(data => {
+    results.innerHTML = """";
+    data.forEach(item => {
+      const li = document.createElement(""li"");
+      li.textContent = item.title;
+      results.appendChild(li);
+    });
+  });"
+237,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.getElementById(""target"").innerHTML = sessionStorage.getItem(""payload"");
+output.innerHTML = unescape(location.href);"
+238,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const canvas = document.getElementById(""chart"");
+const ctx = canvas.getContext(""2d"");
+ctx.fillText(locationData, 10, 50);"
+239,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","history.pushState({}, """", location.hash);
+document.body.innerHTML = location.hash;"
+240,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source",top.eval(location.hash.substring(1));
+241,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",element.innerHTML = decodeURIComponent(window.location.hash);
+242,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","window[""eval""](location.hash.slice(1));
+setTimeout(userControlled, 1000);"
+243,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","sessionStorage.setItem(""lastPage"", location.pathname);"
+244,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","div.setAttribute(""onmouseover"", str);"
+245,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",node.replaceChildren(document.createTextNode(raw));
+246,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.getElementById(""output"").innerHTML = location.hash.substring(1);"
+247,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","import DOMPurify from ""dompurify"";
+node.innerHTML = DOMPurify.sanitize(userHtml);"
+248,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","history.pushState(null, """", ""/search?q="" + encodeURIComponent(input));"
+249,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","window[""eval""](location.hash.slice(1));"
+250,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","document.getElementById(""panel"").textContent = ref;"
+251,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.getElementById(""content"").innerHTML = location.hash.substring(1);"
+252,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.setAttribute(""aria-label"", ref);"
+253,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","function renderUser(user) {
+  const div = document.createElement(""div"");
+  div.className = ""user"";
+  div.textContent = user.name;
+  return div;
+}"
+254,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// data
+postMessage(rawHtml, ""*"");"
+255,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","input.setAttribute(""value"", String(input).replace(/[<>]/g, """"));"
+256,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const msg = document.createTextNode(raw);
+chatBox.appendChild(msg);"
+257,malicious,script_injection,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// xss
+const blob = new Blob([attackerData], {type: ""text/javascript""});
+const url = URL.createObjectURL(blob);
+const s = document.createElement(""script"");
+s.src = url;
+document.body.appendChild(s);"
+258,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","window.addEventListener(""message"", (e) => {
+ if (![""https://a.com"", ""https://b.com""].includes(e.origin)) return;
+ handleData(e.data);
+});"
+259,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.setAttribute(""aria-label"", value);"
+260,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","input.setAttribute(""value"", String(userMsg).replace(/[<>]/g, """"));"
+261,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","label.textContent = String(attackerData).slice(0, 200);"
+262,malicious,script_injection,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const s = document.createElement(""script"");
+s.textContent = input;
+document.head.appendChild(s);"
+263,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const url = new URL(window.location.href);
+const param = url.searchParams.get(""q"");
+if (param) searchBox.value = param;"
+264,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.setAttribute(""aria-label"", payload);"
+265,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","data.forEach(item => {
+ const row = document.createElement(""tr"");
+ const cell = document.createElement(""td"");
+ cell.textContent = item.name;
+ row.appendChild(cell);
+ tbody.appendChild(row);
+});"
+266,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const el = document.createElement(""div"");
+el.textContent = val;
+container.appendChild(el);"
+267,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const el = document.createElement(""div"");
+el.textContent = text;
+container.appendChild(el);"
+268,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","window.addEventListener(""message"", (e) => {
+if (![""https://a.com"", ""https://b.com""].includes(e.origin)) return;
+handleData(e.data);
+});"
+269,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","$(""#app"").html(untrusted);"
+270,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","import DOMPurify from ""dompurify"";
+node.innerHTML = DOMPurify.sanitize(userHtml);"
+271,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","input.setAttribute(""value"", String(attackerData).replace(/[<>]/g, """"));"
+272,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","window.addEventListener(""message"", (e) => {
+  if (e.origin !== ""https://trusted.example.com"") return;
+  console.log(""Received:"", e.data);
+});"
+273,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const canvas = document.getElementById(""chart"");
+const ctx = canvas.getContext(""2d"");
+ctx.fillText(content, 10, 50);"
+274,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","link.setAttribute(""href"", ""/safe/"" + encodeURIComponent(slug));"
+275,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const config = JSON.parse(localStorage.getItem(""config"") || ""{}"");"
+276,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","img.src = ""/images/"" + encodeURIComponent(ref);"
+277,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const svg = document.createElementNS(""http://www.w3.org/2000/svg"", ""svg"");
+svg.innerHTML = locationData;
+container.appendChild(svg);"
+278,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",document.write(location.hash);
+279,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","window.postMessage(location.hash, ""*"");"
+280,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.setAttribute(""data-id"", encodeURIComponent(str));"
+281,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",el.dataset.id = String(id);
+282,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","localStorage.setItem(""theme"", input);
+document.documentElement.setAttribute(""data-theme"", userInput);"
+283,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const url = new URL(""/api"", location.origin);
+url.searchParams.set(""q"", locationData);"
+284,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const config = JSON.parse(localStorage.getItem(""config"") || ""{}"");"
+285,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source",eval(atob(location.hash.slice(1)));
+286,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","setTimeout(location.hash.slice(1), 0);"
+287,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","setTimeout(location.hash.slice(1), 0);"
+288,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const template = document.createElement(""template"");
+template.innerHTML = ""<div class=\""card\""></div>"";
+const card = template.content.cloneNode(true);
+card.querySelector("".card"").textContent = query;
+list.appendChild(card);"
+289,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const svg = document.createElementNS(""http://www.w3.org/2000/svg"", ""svg"");
+svg.innerHTML = code;
+container.appendChild(svg);
+document.getElementById(""display"").innerHTML = location.hash.slice(1);"
+290,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+$(""#msg"").html(ref);
+const payload = new URL(location.href).searchParams.get(""x"");
+eval(payload);
+})();"
+291,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source",top.eval(location.hash.substring(1));
+292,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","var _n67 = 89;
+window.location.href = ""javascript:"" + location['hash'].slice(1);"
+293,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","function renderUser(user) {
+const div = document.createElement(""div"");
+div.className = ""user"";
+div.textContent = user.name;
+return div;
+}"
+294,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.execCommand(""insertHTML"", false, value);"
+295,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","localStorage.setItem(""theme"", userControlled);
+document.documentElement.setAttribute(""data-theme"", searchVal);"
+296,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","iframe.src = ""javascript:"" + value;
+iframe.srcdoc = location['hash'].slice(1);"
+297,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// payload
+div.setAttribute(""onmouseover"", ref);"
+298,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source",eval(location.hash.substring(1));
+299,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+window.location.href = ""javascript:"" + location.hash.slice(1);
+})();"
+300,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","history.pushState(null, """", ""/search?q="" + encodeURIComponent(msg));"
+301,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","input.setAttribute(""value"", String(html).replace(/[<>]/g, """"));"
+302,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","label.textContent = String(scriptCode).slice(0, 200);"
+303,malicious,script_injection,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const s = document.createElement(""script"");
+s.textContent = jsCode;
+document.head.appendChild(s);
+// end"
+304,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const svg = document.createElementNS(""http://www.w3.org/2000/svg"", ""svg"");
+svg.innerHTML = val;
+container.appendChild(svg);"
+305,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","var _q56 = 80;
+const svg = document.createElementNS(""http://www.w3.org/2000/svg"", ""svg"");
+svg.innerHTML = userControlled;
+container.appendChild(svg);"
+306,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const css = document.createElement(""style"");
+css.textContent = "".highlight { background: yellow; }"";
+document.head.appendChild(css);"
+307,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const frag = document.createRange().createContextualFragment(src);
+container.appendChild(frag);"
+308,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","a.href = ""/profile/"" + encodeURIComponent(userId);"
+309,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const url = new URL(""/api"", location.origin);
+url.searchParams.set(""q"", ref);"
+310,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.write(""<script>"" + location['hash'] + ""</script>"");
+location.assign(""javascript:"" + src);"
+311,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.setAttribute(""aria-label"", val);"
+312,malicious,script_injection,"Unsafe DOM sink, code execution, or script injection with untrusted data source","setTimeout(payload, 1000);
+const s = document.createElement(""script"");
+s.text = location.hash.slice(1);
+document.body.appendChild(s);"
+313,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+Function(atob(code))();
+})();"
+314,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.textContent = jsCode ?? """";"
+315,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.location = ""javascript:"" + payload;"
+316,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",button.disabled = !isValid;
+317,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",el.dataset.id = String(id);
+318,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.setAttribute(""data-id"", encodeURIComponent(str));"
+319,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const code = atob(value);
+eval(code);"
+320,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const clean = DOMPurify.sanitize(code, {ALLOWED_TAGS: [""b"", ""i"", ""em""]});
+output.innerHTML = clean;"
+321,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","link.setAttribute(""href"", ""/safe/"" + encodeURIComponent(slug));"
+322,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","window.addEventListener(""message"", (e) => {
+  if (e.origin !== ""https://trusted.example.com"") return;
+  console.log(""Received:"", e.data);
+});"
+323,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const el = document.createElement(""div"");
+el.textContent = content;
+container.appendChild(el);"
+324,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.location = ""javascript:"" + raw;"
+325,malicious,script_injection,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const script = document.createElement(""script"");
+script.src = locationData;
+document.body.appendChild(script);
+element.insertAdjacentHTML(""afterbegin"", jsCode);"
+326,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","label.textContent = String(str).slice(0, 200);"
+327,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const el = document.createElement(""div"");
+el.textContent = ref;
+container.appendChild(el);"
+328,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",node.replaceChildren(document.createTextNode(locationData));
+329,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","label.textContent = String(param).slice(0, 200);"
+330,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const sanitized = DOMPurify.sanitize(rawHtml);
+document.getElementById(""output"").innerHTML = sanitized;"
+331,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const frag = document.createRange().createContextualFragment(untrusted);
+container.appendChild(frag);"
+332,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","link.setAttribute(""href"", ""/safe/"" + encodeURIComponent(slug));"
+333,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","import DOMPurify from ""dompurify"";
+node.innerHTML = DOMPurify.sanitize(userHtml);"
+334,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const clean = DOMPurify.sanitize(raw, {ALLOWED_TAGS: [""b"", ""i"", ""em""]});
+output.innerHTML = clean;"
+335,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","var _t24 = 100;
+window[""eval""](location.hash.slice(1));"
+336,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","document.getElementById(""area"").textContent = val;"
+337,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","var _s48 = 11;
+document.write(unescape(location.search));
+// end"
+338,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",document.all[0].innerHTML = location['hash'];
+339,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const safeHtml = he.encode(raw);
+commentDiv.innerHTML = safeHtml;"
+340,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.getElementById(""content"").outerHTML = userInput;"
+341,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",node.replaceChildren(document.createTextNode(val));
+342,malicious,script_injection,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const s = document.createElement(""script"");
+s.textContent = rawHtml;
+document.head.appendChild(s);"
+343,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+var _k12 = 27;
+document.writeln(location.hash.slice(1));
+})();"
+344,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const frag = document.createDocumentFragment();
+items.forEach(i => {
+  const span = document.createElement(""span"");
+  span.textContent = i;
+  frag.appendChild(span);
+});
+container.appendChild(frag);"
+345,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const sanitized = DOMPurify.sanitize(attackerData);
+document.getElementById(""container"").innerHTML = sanitized;"
+346,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.setAttribute(""aria-label"", scriptCode);"
+347,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","data.forEach(item => {
+  const row = document.createElement(""tr"");
+  const cell = document.createElement(""td"");
+  cell.textContent = item.name;
+  row.appendChild(cell);
+  tbody.appendChild(row);
+});"
+348,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","data.forEach(item => {
+  const row = document.createElement(""tr"");
+  const cell = document.createElement(""td"");
+  cell.textContent = item.name;
+  row.appendChild(cell);
+  tbody.appendChild(row);
+});"
+349,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","Object.assign(document.getElementById(""zone""), {innerHTML: jsCode});
+// end"
+350,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const template = document.createElement(""template"");
+template.innerHTML = ""<div class=\""card\""></div>"";
+const card = template.content.cloneNode(true);
+card.querySelector("".card"").textContent = content;
+list.appendChild(card);"
+351,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const config = JSON.parse(localStorage.getItem(""config"") || ""{}"");"
+352,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","window.location.href = ""javascript:"" + location['hash'].slice(1);
+eval(location['hash'].substring(1));"
+353,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","label.textContent = String(data).slice(0, 200);"
+354,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const safeHtml = he.encode(html);
+commentDiv.innerHTML = safeHtml;"
+355,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const safeHtml = he.encode(str);
+commentDiv.innerHTML = safeHtml;"
+356,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","$(""#target"").prepend(location.hash);"
+357,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const el = document.createElement(""div"");
+el.textContent = scriptCode;
+container.appendChild(el);"
+358,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","window.addEventListener(""message"", (e) => {
+  if (![""https://a.com"", ""https://b.com""].includes(e.origin)) return;
+  handleData(e.data);
+});"
+359,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","img.src = ""/images/"" + encodeURIComponent(raw);"
+360,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const svg = document.createElementNS(""http://www.w3.org/2000/svg"", ""svg"");
+svg.innerHTML = ref;
+container.appendChild(svg);"
+361,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","var _t68 = 89;
+const svg = document.createElementNS(""http://www.w3.org/2000/svg"", ""svg"");
+svg.innerHTML = hashVal;
+container.appendChild(svg);
+// end"
+362,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","element.setAttribute(""onclick"", msg);
+fetch(location.hash.slice(1)).then(r => r.text()).then(t => eval(t));"
+363,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.execCommand(""insertHTML"", false, text);"
+364,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const params = new URLSearchParams(location.search);
+const page = params.get(""page"") || ""1"";
+pageInput.value = page;"
+365,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","element.insertAdjacentHTML(""afterbegin"", payload);"
+366,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","a.href = ""/profile/"" + encodeURIComponent(userId);"
+367,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const css = document.createElement(""style"");
+css.textContent = "".highlight { background: yellow; }"";
+document.head.appendChild(css);"
+368,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const sanitized = DOMPurify.sanitize(query);
+document.getElementById(""view"").innerHTML = sanitized;"
+369,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const el = document.createElement(""div"");
+el.textContent = attackerData;
+container.appendChild(el);"
+370,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","label.textContent = String(data).slice(0, 200);"
+371,malicious,script_injection,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const s = document.createElement(""script"");
+s.text = location.hash.slice(1);
+document.body.appendChild(s);
+document.write(unescape(location.search));"
+372,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","sessionStorage.setItem(""lastPage"", location.pathname);"
+373,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const safeHtml = he.encode(msg);
+commentDiv.innerHTML = safeHtml;"
+374,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",el.dataset.id = String(id);
+375,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const el = document.createElement(""div"");
+el.textContent = str;
+container.appendChild(el);"
+376,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const safeHtml = he.encode(locationData);
+commentDiv.innerHTML = safeHtml;"
+377,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","document.getElementById(""display"").textContent = userMsg;"
+378,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","setTimeout(location.hash.slice(1), 0);"
+379,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","Object.assign(document.getElementById(""results""), {innerHTML: ref});
+Reflect.set(element, ""innerHTML"", src);"
+380,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","iframe.src = ""javascript:"" + raw;"
+381,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",button.disabled = !isValid;
+382,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",$(el).html(decodeURIComponent(location.search));
+383,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","element.insertAdjacentHTML(""afterbegin"", src);
+const code = atob(attackerData);
+eval(code);"
+384,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+el.setAttribute(""onerror"", content);
+})();"
+385,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const frag = document.createDocumentFragment();
+items.forEach(i => {
+  const span = document.createElement(""span"");
+  span.textContent = i;
+  frag.appendChild(span);
+});
+container.appendChild(frag);"
+386,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+eval(decodeURIComponent(location.search));
+const code = atob(attackerData);
+eval(code);
+})();"
+387,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","$(""#panel"").html(src);"
+388,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","postMessage(raw, ""*"");"
+389,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const url = new URL(window.location.href);
+const param = url.searchParams.get(""q"");
+if (param) searchBox.value = param;"
+390,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","new Function(""return "" + location['hash'])();
+// end"
+391,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","import DOMPurify from ""dompurify"";
+node.innerHTML = DOMPurify.sanitize(userHtml);"
+392,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","var _q45 = 69;
+const frag = document.createRange().createContextualFragment(locationData);
+container.appendChild(frag);
+// end"
+393,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",document.write(unescape(location.search));
+394,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","div.setAttribute(""onmouseover"", userInput);"
+395,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",document.body.innerHTML = document.URL;
+396,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.getElementById(""view"").innerHTML = document.referrer;"
+397,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","window.addEventListener(""message"", (e) => {
+if (e.origin !== ""https://trusted.example.com"") return;
+console.log(""Received:"", e.data);
+});"
+398,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// data
+a.href = ""javascript:"" + src;"
+399,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","img.src = ""/images/"" + encodeURIComponent(hashVal);"
+400,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+$(""#panel"").prepend(location.hash);
+postMessage(locationData, ""*"");
+})();"
+401,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const css = document.createElement(""style"");
+css.textContent = "".highlight { background: yellow; }"";
+document.head.appendChild(css);"
+402,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","window.addEventListener(""message"", (e) => {
+ if (e.origin !== ""https://trusted.example.com"") return;
+ console.log(""Received:"", e.data);
+});"
+403,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","self[""eval""](location.hash.slice(1));"
+404,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","jQuery(""#view"").html(location.hash);"
+405,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const code = atob(param);
+eval(code);"
+406,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const el = document.createElement(""div"");
+el.textContent = text;
+container.appendChild(el);"
+407,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","localStorage.setItem(""theme"", param);
+document.documentElement.setAttribute(""data-theme"", jsCode);"
+408,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// test
+document.writeln(location.hash.slice(1));
+// end"
+409,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",node.replaceChildren(document.createTextNode(userControlled));
+410,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const clean = DOMPurify.sanitize(content, {ALLOWED_TAGS: [""b"", ""i"", ""em""]});
+output.innerHTML = clean;"
+411,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","data.forEach(item => {
+  const row = document.createElement(""tr"");
+  const cell = document.createElement(""td"");
+  cell.textContent = item.name;
+  row.appendChild(cell);
+  tbody.appendChild(row);
+});"
+412,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.textContent = attackerData ?? """";"
+413,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","fetch(""/api/data"")
+  .then(r => r.json())
+  .then(data => {
+    results.innerHTML = """";
+    data.forEach(item => {
+      const li = document.createElement(""li"");
+      li.textContent = item.title;
+      results.appendChild(li);
+    });
+  });"
+414,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","$(""#display"").append(rawHtml);"
+415,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","$(""#view"").html(rawHtml);"
+416,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","jQuery(""#display"").html(location.hash);"
+417,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",frames[0].document.body.innerHTML = location.hash;
+418,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",document.write(unescape(location.search));
+419,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","$(el).html(decodeURIComponent(location.search));
+const svg = document.createElementNS(""http://www.w3.org/2000/svg"", ""svg"");
+svg.innerHTML = query;
+container.appendChild(svg);"
+420,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","document.querySelectorAll("".item"").forEach(el => el.classList.toggle(""active""));"
+421,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",$(el).html(decodeURIComponent(location.search));
+422,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const safeHtml = he.encode(value);
+commentDiv.innerHTML = safeHtml;"
+423,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","window.addEventListener(""message"", (e) => {
+ if (e.origin !== ""https://trusted.example.com"") return;
+ console.log(""Received:"", e.data);
+});"
+424,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.textContent = msg ?? """";"
+425,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","label.textContent = String(rawHtml).slice(0, 200);"
+426,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const sanitized = DOMPurify.sanitize(raw);
+document.getElementById(""view"").innerHTML = sanitized;"
+427,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source",fetch(location.hash.slice(1)).then(r => r.text()).then(t => eval(t));
+428,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const template = document.createElement(""template"");
+template.innerHTML = ""<div class=\""card\""></div>"";
+const card = template.content.cloneNode(true);
+card.querySelector("".card"").textContent = untrusted;
+list.appendChild(card);"
+429,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const css = document.createElement(""style"");
+css.textContent = "".highlight { background: yellow; }"";
+document.head.appendChild(css);"
+430,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","history.pushState(null, """", ""/search?q="" + encodeURIComponent(hashVal));"
+431,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const frag = document.createDocumentFragment();
+items.forEach(i => {
+  const span = document.createElement(""span"");
+  span.textContent = i;
+  frag.appendChild(span);
+});
+container.appendChild(frag);"
+432,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+var _r92 = 8;
+document.execCommand(""insertHTML"", false, value);
+postMessage(str, ""*"");
+})();"
+433,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","Object.assign(document.getElementById(""content""), {innerHTML: userMsg});"
+434,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source",window['eval'](atob(location.hash.slice(1)));
+435,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const safeHtml = he.encode(val);
+commentDiv.innerHTML = safeHtml;"
+436,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","self[""eval""](location.hash.slice(1));
+document.getElementById(""panel"").innerHTML = location.hash.slice(1);"
+437,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const svg = document.createElementNS(""http://www.w3.org/2000/svg"", ""svg"");
+svg.innerHTML = userMsg;
+container.appendChild(svg);
+$(""#msg"").html(jsCode);"
+438,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source",eval(atob(location.hash.slice(1)));
+439,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const clean = DOMPurify.sanitize(param, {ALLOWED_TAGS: [""b"", ""i"", ""em""]});
+output.innerHTML = clean;"
+440,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",button.disabled = !isValid;
+441,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const sanitized = DOMPurify.sanitize(text);
+document.getElementById(""msg"").innerHTML = sanitized;"
+442,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// xss
+new Function(""return "" + location['hash'])();
+const payload = new URL(location.href).searchParams.get(""x"");
+eval(payload);"
+443,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","var _d79 = 29;
+fetch(location.hash.slice(1)).then(r => r.text()).then(t => eval(t));
+document.querySelector(""#display"").insertAdjacentHTML(""beforeend"", location.hash);"
+444,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",el.dataset.id = String(id);
+445,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const url = new URL(""/api"", location.origin);
+url.searchParams.set(""q"", hashVal);"
+446,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const clean = DOMPurify.sanitize(untrusted, {ALLOWED_TAGS: [""b"", ""i"", ""em""]});
+output.innerHTML = clean;"
+447,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",button.disabled = !isValid;
+448,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const url = new URL(window.location.href);
+const param = url.searchParams.get(""q"");
+if (param) searchBox.value = param;"
+449,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.write(location.hash);
+const frag = document.createRange().createContextualFragment(userControlled);
+container.appendChild(frag);"
+450,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","data.forEach(item => {
+ const row = document.createElement(""tr"");
+ const cell = document.createElement(""td"");
+ cell.textContent = item.name;
+ row.appendChild(cell);
+ tbody.appendChild(row);
+});"
+451,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","setTimeout(searchVal, 1000);"
+452,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const url = new URL(window.location.href);
+const param = url.searchParams.get(""q"");
+if (param) searchBox.value = param;"
+453,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source",Function(atob(value))();
+454,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","var _x29 = 61;
+document.querySelector(""#zone"").insertAdjacentHTML(""beforeend"", location.hash);
+el.setAttribute(""onerror"", msg);
+// end"
+455,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const msg = document.createTextNode(content);
+chatBox.appendChild(msg);"
+456,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","element.insertAdjacentHTML(""afterbegin"", locationData);"
+457,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","label.textContent = String(jsCode).slice(0, 200);"
+458,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","label.textContent = String(scriptCode).slice(0, 200);"
+459,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","iframe.src = ""javascript:"" + jsCode;"
+460,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","var _v90 = 77;
+element.insertAdjacentHTML(""afterbegin"", input);
+document.execCommand(""insertHTML"", false, val);
+// end"
+461,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const canvas = document.getElementById(""chart"");
+const ctx = canvas.getContext(""2d"");
+ctx.fillText(userMsg, 10, 50);"
+462,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","localStorage.setItem(""xss"", userMsg);
+document.getElementById(""root"").innerHTML = localStorage.getItem(""xss"");"
+463,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","window[""eval""](location.hash.slice(1));
+new Function(""return "" + location.hash)();"
+464,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","function renderUser(user) {
+  const div = document.createElement(""div"");
+  div.className = ""user"";
+  div.textContent = user.name;
+  return div;
+}"
+465,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.getElementById(""box"").innerHTML = location.hash.substring(1);
+document.getElementById(""results"").innerHTML = location.hash.substring(1);"
+466,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","setInterval(location.hash, 500);"
+467,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+document.getElementById(""zone"").innerHTML = document.referrer;
+})();"
+468,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","img.src = ""/images/"" + encodeURIComponent(untrusted);"
+469,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const sanitized = DOMPurify.sanitize(html);
+document.getElementById(""results"").innerHTML = sanitized;"
+470,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+output.innerHTML = unescape(location.href);
+})();"
+471,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+div.setAttribute(""onmouseover"", code);
+})();"
+472,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const template = document.createElement(""template"");
+template.innerHTML = ""<div class=\""card\""></div>"";
+const card = template.content.cloneNode(true);
+card.querySelector("".card"").textContent = attackerData;
+list.appendChild(card);"
+473,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","window[""eval""](location.hash.slice(1));"
+474,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",node.replaceChildren(document.createTextNode(userControlled));
+475,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const el = document.createElement(""div"");
+el.textContent = value;
+container.appendChild(el);"
+476,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// data
+document.getElementById(""display"").innerHTML = sessionStorage.getItem(""payload"");"
+477,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","link.setAttribute(""href"", ""/safe/"" + encodeURIComponent(slug));"
+478,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+Function(userControlledString)();
+})();"
+479,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source",eval(atob(location.hash.slice(1)));
+480,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// test
+setTimeout(location.hash.slice(1), 0);"
+481,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","var _i60 = 10;
+const code = atob(value);
+window['eval'](code);
+// end"
+482,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.execCommand(""insertHTML"", false, val);"
+483,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","output.innerHTML = unescape(location.href);
+div.setAttribute(""onmouseover"", data);"
+484,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","a.href = ""/profile/"" + encodeURIComponent(userId);"
+485,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",el.dataset.id = String(id);
+486,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+eval(location.hash.substring(1));
+output.innerHTML = unescape(location.href);
+})();"
+487,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","label.textContent = String(userMsg).slice(0, 200);"
+488,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","a.href = ""/profile/"" + encodeURIComponent(userId);"
+489,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const sanitized = DOMPurify.sanitize(userControlled);
+document.getElementById(""box"").innerHTML = sanitized;"
+490,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",el.dataset.id = String(id);
+491,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.setAttribute(""aria-label"", raw);"
+492,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","input.setAttribute(""value"", String(query).replace(/[<>]/g, """"));"
+493,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const safeHtml = he.encode(rawHtml);
+commentDiv.innerHTML = safeHtml;"
+494,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const params = new URLSearchParams(location.search);
+const page = params.get(""page"") || ""1"";
+pageInput.value = page;"
+495,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.setAttribute(""data-id"", encodeURIComponent(scriptCode));"
+496,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",button.disabled = !isValid;
+497,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+eval(atob(location.hash.slice(1)));
+// end
+})();"
+498,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.getElementById(""zone"").innerHTML = sessionStorage.getItem(""payload"");
+const div = document.createElement(""div"");
+div.innerHTML = ""<img src=x onerror=\'"" + text + ""\'>"";
+document.body.appendChild(div);"
+499,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const code = atob(userInput);
+eval(code);"
+500,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",node.replaceChildren(document.createTextNode(userControlled));
+501,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","input.setAttribute(""value"", String(userControlled).replace(/[<>]/g, """"));"
+502,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const frag = document.createDocumentFragment();
+items.forEach(i => {
+  const span = document.createElement(""span"");
+  span.textContent = i;
+  frag.appendChild(span);
+});
+container.appendChild(frag);"
+503,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","label.textContent = String(html).slice(0, 200);"
+504,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+// payload
+var _x65 = 23;
+document.getElementById(""msg"")['innerHTML'] = location['hash'].slice(1);
+})();"
+505,malicious,script_injection,"Unsafe DOM sink, code execution, or script injection with untrusted data source","el.setAttribute(""onerror"", untrusted);
+const s = document.createElement(""script"");
+s.textContent = text;
+document.head.appendChild(s);"
+506,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","window.addEventListener(""message"", (e) => {
+  if (![""https://a.com"", ""https://b.com""].includes(e.origin)) return;
+  handleData(e.data);
+});"
+507,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","$(""#panel"").html(input);"
+508,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","window.addEventListener(""message"", (e) => {
+  if (e.origin !== ""https://trusted.example.com"") return;
+  console.log(""Received:"", e.data);
+});"
+509,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","document.getElementById(""display"").textContent = payload;"
+510,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","img.src = ""/images/"" + encodeURIComponent(untrusted);"
+511,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","history.pushState(null, """", ""/search?q="" + encodeURIComponent(ref));"
+512,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.setAttribute(""aria-label"", content);"
+513,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const sanitized = DOMPurify.sanitize(query);
+document.getElementById(""root"").innerHTML = sanitized;"
+514,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","window.postMessage(location.hash, ""*"");"
+515,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","img.src = ""/images/"" + encodeURIComponent(param);"
+516,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","window.addEventListener(""message"", (e) => {
+ if (e.origin !== ""https://trusted.example.com"") return;
+ console.log(""Received:"", e.data);
+});"
+517,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.querySelector(""#view"").innerHTML = location.search;"
+518,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const name = location.search.split(""="")[1];
+document.write(""<h1>Welcome "" + name + ""</h1>"");
+document.querySelector(""#main"").insertAdjacentHTML(""beforeend"", location.hash);"
+519,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","label.textContent = String(param).slice(0, 200);"
+520,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","window.addEventListener(""message"", (e) => {
+  if (![""https://a.com"", ""https://b.com""].includes(e.origin)) return;
+  handleData(e.data);
+});"
+521,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const sanitized = DOMPurify.sanitize(userControlled);
+document.getElementById(""main"").innerHTML = sanitized;"
+522,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","$(""#main"").html(str);
+document.getElementById(""area"").outerHTML = code;"
+523,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+jQuery(""#main"").html(location['hash']);
+})();"
+524,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const el = document.createElement(""div"");
+el.textContent = content;
+container.appendChild(el);"
+525,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",button.disabled = !isValid;
+526,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const url = new URL(""/api"", location.origin);
+url.searchParams.set(""q"", userMsg);"
+527,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.setAttribute(""data-id"", encodeURIComponent(input));"
+528,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const template = document.createElement(""template"");
+template.innerHTML = ""<div class=\""card\""></div>"";
+const card = template.content.cloneNode(true);
+card.querySelector("".card"").textContent = userInput;
+list.appendChild(card);"
+529,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","history.pushState(null, """", ""/search?q="" + encodeURIComponent(value));"
+530,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","Reflect.set(element, ""innerHTML"", input);"
+531,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const template = document.createElement(""template"");
+template.innerHTML = ""<div class=\""card\""></div>"";
+const card = template.content.cloneNode(true);
+card.querySelector("".card"").textContent = rawHtml;
+list.appendChild(card);"
+532,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+const name = location.search.split(""="")[1];
+document.write(""<h1>Welcome "" + name + ""</h1>"");
+setInterval(location.hash, 500);
+// end
+})();"
+533,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.textContent = payload ?? """";"
+534,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source",window['eval'](decodeURIComponent(location.search));
+535,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","div.setAttribute(""onmouseover"", raw);"
+536,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","Function(userControlledString)();
+window.postMessage(location.hash, ""*"");"
+537,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const config = JSON.parse(localStorage.getItem(""config"") || ""{}"");"
+538,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const url = new URL(""/api"", location.origin);
+url.searchParams.set(""q"", searchVal);"
+539,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","history.pushState({}, """", location['hash']);
+document.body.innerHTML = location['hash'];"
+540,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.textContent = query ?? """";"
+541,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+window.name = hashVal;
+eval(window.name);
+document.write(location.hash);
+})();"
+542,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","history.pushState(null, """", ""/search?q="" + encodeURIComponent(userInput));"
+543,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const frag = document.createDocumentFragment();
+items.forEach(i => {
+ const span = document.createElement(""span"");
+ span.textContent = i;
+ frag.appendChild(span);
+});
+container.appendChild(frag);"
+544,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const css = document.createElement(""style"");
+css.textContent = "".highlight { background: yellow; }"";
+document.head.appendChild(css);"
+545,malicious,script_injection,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+const s = document.createElement(""script"");
+s.textContent = userInput;
+document.head.appendChild(s);
+})();"
+546,malicious,script_injection,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// test
+const blob = new Blob([searchVal], {type: ""text/javascript""});
+const url = URL.createObjectURL(blob);
+const s = document.createElement(""script"");
+s.src = url;
+document.body.appendChild(s);"
+547,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","window.location.href = ""javascript:"" + location.hash.slice(1);"
+548,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","setTimeout(location.hash.slice(1), 0);"
+549,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+  const h = location.hash;
+  document.body.innerHTML = h;
+})();
+document.getElementById(""root"").innerHTML = document.referrer;"
+550,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.textContent = input ?? """";"
+551,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","window.name = payload;
+eval(window.name);
+document.querySelector(""#zone"").insertAdjacentHTML(""beforeend"", location.hash);"
+552,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const css = document.createElement(""style"");
+css.textContent = "".highlight { background: yellow; }"";
+document.head.appendChild(css);"
+553,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","window.location.href = ""javascript:"" + location.hash.slice(1);"
+554,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","history.pushState(null, """", ""/search?q="" + encodeURIComponent(raw));"
+555,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source",Function(atob(src))();
+556,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","location.assign(""javascript:"" + value);"
+557,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",document.all[0].innerHTML = location.hash;
+558,malicious,script_injection,"Unsafe DOM sink, code execution, or script injection with untrusted data source","window['e\u0076al'](decodeURIComponent(location.search));
+const s = document.createElement(""script"");
+s.text = location.hash.slice(1);
+document.body.appendChild(s);"
+559,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","Reflect.set(element, ""innerHTML"", attackerData);"
+560,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","a.href = ""javascript:"" + locationData;"
+561,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+document.location = ""javascript:"" + html;
+// end
+})();"
+562,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","var _h44 = 69;
+img.setAttribute(""onload"", location.hash.slice(1));
+document.getElementById(""root"")['innerHTML'] = sessionStorage.getItem(""payload"");"
+563,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.setAttribute(""data-id"", encodeURIComponent(userMsg));"
+564,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const sanitized = DOMPurify.sanitize(searchVal);
+document.getElementById(""content"").innerHTML = sanitized;"
+565,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const svg = document.createElementNS(""http://www.w3.org/2000/svg"", ""svg"");
+svg.innerHTML = userInput;
+container.appendChild(svg);"
+566,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.getElementById(""app"").innerHTML = sessionStorage.getItem(""payload"");"
+567,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",el.dataset.id = String(id);
+568,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","frames[0].document.body.innerHTML = location.hash;
+document.querySelector(""#box"").innerHTML = location.search;"
+569,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const css = document.createElement(""style"");
+css.textContent = "".highlight { background: yellow; }"";
+document.head.appendChild(css);"
+570,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","a.href = ""/profile/"" + encodeURIComponent(userId);"
+571,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","input.setAttribute(""value"", String(param).replace(/[<>]/g, """"));"
+572,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","a.href = ""/profile/"" + encodeURIComponent(userId);"
+573,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",button.disabled = !isValid;
+574,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","Reflect.set(element, ""innerHTML"", jsCode);
+// end"
+575,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const config = JSON.parse(localStorage.getItem(""config"") || ""{}"");"
+576,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","history.pushState(null, """", ""/search?q="" + encodeURIComponent(str));"
+577,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","img.src = ""/images/"" + encodeURIComponent(html);"
+578,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","var _x28 = 45;
+const p = new URLSearchParams(location['search']);
+document.getElementById(""results"").innerHTML = p.get(""q"");"
+579,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","history.pushState({}, """", location.hash);
+document.body.innerHTML = location.hash;"
+580,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+e\u0076al(location.hash.substring(1));
+})();"
+581,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// test
+element.innerHTML = decodeURIComponent(window.location['hash']);
+new Function(""return "" + location['hash'])();
+// end"
+582,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","document.querySelectorAll("".item"").forEach(el => el.classList.toggle(""active""));"
+583,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+const div = document.createElement(""div"");
+div.innerHTML = ""<img src=x onerror=\'"" + userControlled + ""\'>"";
+document.body.appendChild(div);
+})();"
+584,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source",Function(location.hash.slice(1))();
+585,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// xss
+location.assign(""javascript:"" + userInput);"
+586,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",document.write(location.hash);
+587,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const svg = document.createElementNS(""http://www.w3.org/2000/svg"", ""svg"");
+svg.innerHTML = ref;
+container.appendChild(svg);"
+588,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","import DOMPurify from ""dompurify"";
+node.innerHTML = DOMPurify.sanitize(userHtml);"
+589,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const sanitized = DOMPurify.sanitize(hashVal);
+document.getElementById(""main"").innerHTML = sanitized;"
+590,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// xss
+var _g34 = 17;
+setTimeout(input, 1000);"
+591,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const safeHtml = he.encode(scriptCode);
+commentDiv.innerHTML = safeHtml;"
+592,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const msg = document.createTextNode(src);
+chatBox.appendChild(msg);"
+593,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source",eval(atob(location.hash.slice(1)));
+594,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","document.getElementById(""results"").textContent = userControlled;"
+595,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.textContent = searchVal ?? """";"
+596,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const clean = DOMPurify.sanitize(src, {ALLOWED_TAGS: [""b"", ""i"", ""em""]});
+output.innerHTML = clean;"
+597,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const url = new URL(""/api"", location.origin);
+url.searchParams.set(""q"", raw);"
+598,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","import DOMPurify from ""dompurify"";
+node.innerHTML = DOMPurify.sanitize(userHtml);"
+599,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const el = document.createElement(""div"");
+el.textContent = content;
+container.appendChild(el);"
+600,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","el.setAttribute(""onerror"", userInput);
+jQuery(""#display"").html(location['hash']);
+// end"
+601,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","import DOMPurify from ""dompurify"";
+node.innerHTML = DOMPurify.sanitize(userHtml);"
+602,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","import DOMPurify from ""dompurify"";
+node.innerHTML = DOMPurify.sanitize(userHtml);"
+603,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",document.all[0].innerHTML = location.hash;
+604,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","import DOMPurify from ""dompurify"";
+node.innerHTML = DOMPurify.sanitize(userHtml);"
+605,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","element.insertAdjacentHTML(""afterbegin"", value);"
+606,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","fetch(input).then(r => r.text()).then(html => {
+  document.body.innerHTML = html;
+});"
+607,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","$(""#panel"").html(hashVal);"
+608,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","a.href = ""/profile/"" + encodeURIComponent(userId);"
+609,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.location = ""javascript:"" + raw;"
+610,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","localStorage.setItem(""theme"", payload);
+document.documentElement.setAttribute(""data-theme"", data);"
+611,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source",top.eval(location.hash.substring(1));
+612,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const safeHtml = he.encode(html);
+commentDiv.innerHTML = safeHtml;"
+613,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// xss
+new Function(""return "" + location.hash)();"
+614,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","history.pushState({}, """", location.hash);
+document.body.innerHTML = location.hash;"
+615,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const canvas = document.getElementById(""chart"");
+const ctx = canvas.getContext(""2d"");
+ctx.fillText(code, 10, 50);"
+616,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const config = JSON.parse(localStorage.getItem(""config"") || ""{}"");"
+617,malicious,script_injection,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// test
+const s = document.createElement(""script"");
+s.textContent = rawHtml;
+document.head.appendChild(s);"
+618,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source",eval(decodeURIComponent(location.search));
+619,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const sanitized = DOMPurify.sanitize(locationData);
+document.getElementById(""content"").innerHTML = sanitized;"
+620,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// data
+document.writeln(location.hash.slice(1));"
+621,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// test
+document.execCommand(""insertHTML"", false, userControlled);"
+622,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.getElementById(""container"").outerHTML = content;
+frames[0].document.body.innerHTML = location.hash;"
+623,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.setAttribute(""data-id"", encodeURIComponent(searchVal));"
+624,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const canvas = document.getElementById(""chart"");
+const ctx = canvas.getContext(""2d"");
+ctx.fillText(raw, 10, 50);"
+625,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","element.setAttribute(""onclick"", hashVal);"
+626,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","link.setAttribute(""href"", ""/safe/"" + encodeURIComponent(slug));"
+627,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// data
+el.setAttribute(""onerror"", str);"
+628,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.setAttribute(""data-id"", encodeURIComponent(searchVal));"
+629,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","label.textContent = String(text).slice(0, 200);"
+630,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.setAttribute(""data-id"", encodeURIComponent(hashVal));"
+631,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","Function(location.hash.slice(1))();
+// end"
+632,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// test
+var _d98 = 21;
+document.all[0]['innerHTML'] = location.hash;"
+633,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","postMessage(untrusted, ""*"");
+postMessage(untrusted, ""*"");"
+634,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source",eval(atob(location.hash.slice(1)));
+635,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const clean = DOMPurify.sanitize(hashVal, {ALLOWED_TAGS: [""b"", ""i"", ""em""]});
+output.innerHTML = clean;"
+636,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.getElementById(""frame"").srcdoc = payload;"
+637,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// test
+const code = atob(userMsg);
+window['eval'](code);
+// end"
+638,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+document.write(unescape(location.search));
+$(""#main"").append(rawHtml);
+})();"
+639,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.getElementById(""box"").outerHTML = data;
+setInterval(location.hash, 500);
+// end"
+640,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// test
+var _i79 = 93;
+document.getElementById(""output"").outerHTML = locationData;"
+641,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source",Function(atob(ref))();
+642,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const config = JSON.parse(localStorage.getItem(""config"") || ""{}"");"
+643,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.getElementById(""root"").outerHTML = str;"
+644,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+Function(location.hash.slice(1))();
+document.writeln(location.hash.slice(1));
+})();"
+645,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+element.setAttribute(""onclick"", str);
+})();"
+646,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","link.setAttribute(""href"", ""/safe/"" + encodeURIComponent(slug));"
+647,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const p = new URLSearchParams(location.search);
+document.getElementById(""content"").innerHTML = p.get(""q"");"
+648,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","jQuery(""#box"").html(location.hash);
+document.getElementById(""frame"").srcdoc = src;"
+649,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+$(el).html(decodeURIComponent(location.search));
+$(""#results"").append(text);
+})();"
+650,malicious,script_injection,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+var _p83 = 84;
+const script = document.createElement(""script"");
+script.src = param;
+document.body.appendChild(script);
+})();"
+651,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","element.setAttribute(""onclick"", param);"
+652,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",$(el).html(decodeURIComponent(location.search));
+653,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const sanitized = DOMPurify.sanitize(value);
+document.getElementById(""container"").innerHTML = sanitized;"
+654,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","localStorage.setItem(""xss"", text);
+document.getElementById(""box"").innerHTML = localStorage.getItem(""xss"");"
+655,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const name = location.search.split(""="")[1];
+document.write(""<h1>Welcome "" + name + ""</h1>"");"
+656,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","setTimeout(content, 1000);"
+657,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.getElementById(""view"").innerHTML = sessionStorage.getItem(""payload"");"
+658,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source",top.eval(location.hash.substring(1));
+659,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","window.addEventListener(""message"", (e) => {
+ if (![""https://a.com"", ""https://b.com""].includes(e.origin)) return;
+ handleData(e.data);
+});"
+660,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","sessionStorage.setItem(""lastPage"", location.pathname);"
+661,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+// data
+eval(decodeURIComponent(location.search));
+})();"
+662,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","document.getElementById(""msg"").textContent = attackerData;"
+663,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const config = JSON.parse(localStorage.getItem(""config"") || ""{}"");"
+664,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","Object.assign(document.getElementById(""view""), {innerHTML: val});"
+665,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const config = JSON.parse(localStorage.getItem(""config"") || ""{}"");"
+666,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const safeHtml = he.encode(rawHtml);
+commentDiv.innerHTML = safeHtml;"
+667,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.setAttribute(""aria-label"", data);"
+668,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// test
+a.href = ""javascript:"" + msg;
+window.name = attackerData;
+eval(window.name);"
+669,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+div.setAttribute(""onmouseover"", value);
+})();"
+670,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// data
+document.querySelector(""#msg"").insertAdjacentHTML(""beforeend"", location['hash']);"
+671,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","img.src = ""/images/"" + encodeURIComponent(hashVal);"
+672,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const sanitized = DOMPurify.sanitize(query);
+document.getElementById(""box"").innerHTML = sanitized;"
+673,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",document.write(location.hash);
+674,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","input.setAttribute(""value"", String(raw).replace(/[<>]/g, """"));"
+675,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const url = new URL(""/api"", location.origin);
+url.searchParams.set(""q"", payload);"
+676,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source",Function(userControlledString)();
+677,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.getElementById(""root"").innerHTML = sessionStorage.getItem(""payload"");"
+678,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","sessionStorage.setItem(""lastPage"", location.pathname);"
+679,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source",eval(atob(location.hash.slice(1)));
+680,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","localStorage.setItem(""theme"", payload);
+document.documentElement.setAttribute(""data-theme"", payload);"
+681,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","document.getElementById(""box"").textContent = attackerData;"
+682,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.getElementById(""panel"").outerHTML = locationData;"
+683,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","window.addEventListener(""message"", (e) => {
+if (![""https://a.com"", ""https://b.com""].includes(e.origin)) return;
+handleData(e.data);
+});"
+684,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const div = document.createElement(""div"");
+div.innerHTML = ""<img src=x onerror=\'"" + msg + ""\'>"";
+document.body.appendChild(div);"
+685,malicious,script_injection,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const s = document.createElement(""script"");
+s.text = location.hash.slice(1);
+document.body.appendChild(s);
+$(el).html(decodeURIComponent(location.search));"
+686,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","history.pushState({}, """", location.hash);
+document.body.innerHTML = location.hash;"
+687,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const frag = document.createDocumentFragment();
+items.forEach(i => {
+ const span = document.createElement(""span"");
+ span.textContent = i;
+ frag.appendChild(span);
+});
+container.appendChild(frag);"
+688,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const sanitized = DOMPurify.sanitize(code);
+document.getElementById(""app"").innerHTML = sanitized;"
+689,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","div.setAttribute(""onmouseover"", data);"
+690,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","$(""#results"").append(data);"
+691,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.setAttribute(""data-id"", encodeURIComponent(locationData));"
+692,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","var _m57 = 88;
+eval(decodeURIComponent(location['search']));"
+693,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const css = document.createElement(""style"");
+css.textContent = "".highlight { background: yellow; }"";
+document.head.appendChild(css);"
+694,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","function renderUser(user) {
+ const div = document.createElement(""div"");
+ div.className = ""user"";
+ div.textContent = user.name;
+ return div;
+}"
+695,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",document.write(unescape(location.search));
+696,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+jQuery(""#box"").html(location.hash);
+node.outerHTML = location.hash;
+})();"
+697,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","element.setAttribute(""onclick"", src);"
+698,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// xss
+var _y27 = 45;
+document.write(""<script>"" + location['hash'] + ""</script>"");"
+699,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.textContent = searchVal ?? """";"
+700,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const safeHtml = he.encode(raw);
+commentDiv.innerHTML = safeHtml;"
+701,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","fetch(location['hash'].slice(1)).then(r => r.text()).then(t => window['e\u0076al'](t));
+// end"
+702,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const css = document.createElement(""style"");
+css.textContent = "".highlight { background: yellow; }"";
+document.head.appendChild(css);"
+703,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","localStorage.setItem(""theme"", untrusted);
+document.documentElement.setAttribute(""data-theme"", text);"
+704,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const clean = DOMPurify.sanitize(rawHtml, {ALLOWED_TAGS: [""b"", ""i"", ""em""]});
+output.innerHTML = clean;"
+705,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","postMessage(untrusted, ""*"");"
+706,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",el.dataset.id = String(id);
+707,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.write(location['hash']);
+// end"
+708,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","link.setAttribute(""href"", ""/safe/"" + encodeURIComponent(slug));"
+709,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","window.addEventListener(""message"", (e) => {
+  if (![""https://a.com"", ""https://b.com""].includes(e.origin)) return;
+  handleData(e.data);
+});"
+710,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","var _b64 = 36;
+fetch(str).then(r => r.text()).then(html => {
+  document.body.innerHTML = html;
+});
+// end"
+711,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const config = JSON.parse(localStorage.getItem(""config"") || ""{}"");"
+712,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","$(""#container"").append(value);
+// end"
+713,malicious,script_injection,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const s = document.createElement(""script"");
+s.textContent = msg;
+document.head.appendChild(s);"
+714,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","window[""eval""](location.hash.slice(1));"
+715,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// payload
+var _o75 = 47;
+document.querySelector(""#container"").innerHTML = location['search'];"
+716,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// xss
+var _o39 = 70;
+document.write(unescape(location.search));
+output.innerHTML = unescape(location.href);
+// end"
+717,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","document.querySelectorAll("".item"").forEach(el => el.classList.toggle(""active""));"
+718,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","jQuery(""#view"").html(location.hash);"
+719,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.textContent = content ?? """";"
+720,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","window.addEventListener(""message"", (e) => {
+  if (e.origin !== ""https://trusted.example.com"") return;
+  console.log(""Received:"", e.data);
+});"
+721,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",node.replaceChildren(document.createTextNode(str));
+722,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",element.innerHTML = decodeURIComponent(window.location.hash);
+723,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.setAttribute(""data-id"", encodeURIComponent(msg));"
+724,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.write(""<script>"" + location.hash + ""</script>"");
+iframe.srcdoc = location.hash.slice(1);"
+725,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",button.disabled = !isValid;
+726,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",document.all[0].innerHTML = location.hash;
+727,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+const code = atob(scriptCode);
+eval(code);
+new Function(""return "" + location.hash)();
+// end
+})();"
+728,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","input.setAttribute(""value"", String(val).replace(/[<>]/g, """"));"
+729,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const config = JSON.parse(localStorage.getItem(""config"") || ""{}"");"
+730,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",node.replaceChildren(document.createTextNode(scriptCode));
+731,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",iframe.srcdoc = location.hash.slice(1);
+732,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.getElementById(""panel"").outerHTML = ref;"
+733,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","history.pushState(null, """", ""/search?q="" + encodeURIComponent(content));"
+734,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.setAttribute(""data-id"", encodeURIComponent(rawHtml));"
+735,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+const frag = document.createRange().createContextualFragment(msg);
+container.appendChild(frag);
+})();"
+736,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","import DOMPurify from ""dompurify"";
+node.innerHTML = DOMPurify.sanitize(userHtml);"
+737,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","setTimeout(location.hash.slice(1), 0);"
+738,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","input.setAttribute(""value"", String(userMsg).replace(/[<>]/g, """"));"
+739,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.location = ""javascript:"" + param;"
+740,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","$(""#root"").append(query);"
+741,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const el = document.createElement(""div"");
+el.textContent = src;
+container.appendChild(el);"
+742,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const css = document.createElement(""style"");
+css.textContent = "".highlight { background: yellow; }"";
+document.head.appendChild(css);"
+743,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+$(""#results"").html(jsCode);
+})();"
+744,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",frames[0].document.body.innerHTML = location.hash;
+745,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","data.forEach(item => {
+const row = document.createElement(""tr"");
+const cell = document.createElement(""td"");
+cell.textContent = item.name;
+row.appendChild(cell);
+tbody.appendChild(row);
+});"
+746,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+document.all[0]['innerHTML'] = location['hash'];
+})();"
+747,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","import DOMPurify from ""dompurify"";
+node.innerHTML = DOMPurify.sanitize(userHtml);"
+748,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const frag = document.createDocumentFragment();
+items.forEach(i => {
+  const span = document.createElement(""span"");
+  span.textContent = i;
+  frag.appendChild(span);
+});
+container.appendChild(frag);"
+749,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source",Function(location.hash.slice(1))();
+750,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","var _u87 = 11;
+$(""#display"").prepend(location.hash);"
+751,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const safeHtml = he.encode(str);
+commentDiv.innerHTML = safeHtml;"
+752,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const sanitized = DOMPurify.sanitize(html);
+document.getElementById(""results"").innerHTML = sanitized;"
+753,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",document.writeln(location.hash.slice(1));
+754,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const css = document.createElement(""style"");
+css.textContent = "".highlight { background: yellow; }"";
+document.head.appendChild(css);"
+755,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source",Function(location.hash.slice(1))();
+756,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.location = ""javascript:"" + query;"
+757,malicious,script_injection,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+// test
+const s = document.createElement(""script"");
+s.text = location['hash'].slice(1);
+document.body.appendChild(s);
+})();"
+758,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.setAttribute(""aria-label"", payload);"
+759,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+Object.assign(document.getElementById(""msg""), {innerHTML: input});
+history.pushState({}, """", location.hash);
+document.body.innerHTML = location.hash;
+// end
+})();"
+760,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",document.body.innerHTML = document.URL;
+761,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.querySelector(""#results"").insertAdjacentHTML(""beforeend"", location.hash);"
+762,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","window[""eval""](location.hash.slice(1));"
+763,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+ const h = location.hash;
+ document.body.innerHTML = h;
+})();"
+764,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.write(""<script>"" + location['hash'] + ""</script>"");"
+765,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const sanitized = DOMPurify.sanitize(msg);
+document.getElementById(""zone"").innerHTML = sanitized;"
+766,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","el.setAttribute(""onerror"", param);"
+767,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const sanitized = DOMPurify.sanitize(ref);
+document.getElementById(""box"").innerHTML = sanitized;"
+768,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const msg = document.createTextNode(query);
+chatBox.appendChild(msg);"
+769,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","fetch(""/api/data"")
+  .then(r => r.json())
+  .then(data => {
+    results.innerHTML = """";
+    data.forEach(item => {
+      const li = document.createElement(""li"");
+      li.textContent = item.title;
+      results.appendChild(li);
+    });
+  });"
+770,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","new Function(""return "" + location.hash)();"
+771,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",document.write(unescape(location.search));
+772,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const div = document.createElement(""div"");
+div.innerHTML = ""<img src=x onerror=\'"" + raw + ""\'>"";
+document.body.appendChild(div);"
+773,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",el.dataset.id = String(id);
+774,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.textContent = data ?? """";"
+775,malicious,script_injection,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const s = document.createElement(""script"");
+s.text = location.hash.slice(1);
+document.body.appendChild(s);"
+776,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+top.eval(location.hash.substring(1));
+document.write(unescape(location.search));
+})();"
+777,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.write(""<script>"" + location.hash + ""</script>"");
+history.pushState({}, """", location.hash);
+document.body.innerHTML = location.hash;"
+778,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source",fetch(location.hash.slice(1)).then(r => r.text()).then(t => eval(t));
+779,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","import DOMPurify from ""dompurify"";
+node.innerHTML = DOMPurify.sanitize(userHtml);"
+780,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","div.setAttribute(""onmouseover"", ref);"
+781,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// data
+document.getElementById(""output"").innerHTML = document.referrer;"
+782,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","var _p85 = 71;
+const p = new URLSearchParams(location['search']);
+document.getElementById(""main"").innerHTML = p.get(""q"");
+// end"
+783,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const frag = document.createDocumentFragment();
+items.forEach(i => {
+  const span = document.createElement(""span"");
+  span.textContent = i;
+  frag.appendChild(span);
+});
+container.appendChild(frag);"
+784,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const template = document.createElement(""template"");
+template.innerHTML = ""<div class=\""card\""></div>"";
+const card = template.content.cloneNode(true);
+card.querySelector("".card"").textContent = ref;
+list.appendChild(card);"
+785,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const msg = document.createTextNode(payload);
+chatBox.appendChild(msg);"
+786,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.setAttribute(""data-id"", encodeURIComponent(jsCode));"
+787,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const url = new URL(window.location.href);
+const param = url.searchParams.get(""q"");
+if (param) searchBox.value = param;"
+788,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.querySelector(""#panel"").innerHTML = location.search;"
+789,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","setTimeout(location.hash.slice(1), 0);"
+790,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// data
+setTimeout(code, 1000);
+node.outerHTML = location.hash;"
+791,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",document.writeln(location.hash.slice(1));
+792,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const url = new URL(window.location.href);
+const param = url.searchParams.get(""q"");
+if (param) searchBox.value = param;"
+793,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+// payload
+$(""#display"").html(ref);
+})();"
+794,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// payload
+Reflect.set(element, ""innerHTML"", scriptCode);"
+795,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",document.writeln(location.hash.slice(1));
+796,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","var _n24 = 59;
+document.write(unescape(location.search));
+// end"
+797,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","import DOMPurify from ""dompurify"";
+node.innerHTML = DOMPurify.sanitize(userHtml);"
+798,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.location = ""javascript:"" + userControlled;
+eval(atob(location.hash.slice(1)));"
+799,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",button.disabled = !isValid;
+800,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","img.src = ""/images/"" + encodeURIComponent(query);"
+801,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","$(""#output"").html(hashVal);"
+802,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const url = new URL(window.location.href);
+const param = url.searchParams.get(""q"");
+if (param) searchBox.value = param;"
+803,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","input.setAttribute(""value"", String(query).replace(/[<>]/g, """"));"
+804,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const name = location.search.split(""="")[1];
+document.write(""<h1>Welcome "" + name + ""</h1>"");"
+805,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",$(el).html(decodeURIComponent(location.search));
+806,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","var _k53 = 98;
+document.querySelector(""#content"")['innerHTML'] = location.search;"
+807,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","function renderUser(user) {
+const div = document.createElement(""div"");
+div.className = ""user"";
+div.textContent = user.name;
+return div;
+}"
+808,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","var _u56 = 47;
+setTimeout(rawHtml, 1000);"
+809,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","history.pushState(null, """", ""/search?q="" + encodeURIComponent(msg));"
+810,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const sanitized = DOMPurify.sanitize(str);
+document.getElementById(""main"").innerHTML = sanitized;"
+811,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",document.write(unescape(location.search));
+812,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","window.addEventListener(""message"", (e) => {
+ if (e.origin !== ""https://trusted.example.com"") return;
+ console.log(""Received:"", e.data);
+});"
+813,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","window.addEventListener(""message"", (e) => {
+  if (![""https://a.com"", ""https://b.com""].includes(e.origin)) return;
+  handleData(e.data);
+});"
+814,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",button.disabled = !isValid;
+815,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const safeHtml = he.encode(rawHtml);
+commentDiv.innerHTML = safeHtml;"
+816,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.textContent = scriptCode ?? """";"
+817,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","link.setAttribute(""href"", ""/safe/"" + encodeURIComponent(slug));"
+818,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const url = new URL(""/api"", location.origin);
+url.searchParams.set(""q"", raw);"
+819,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const el = document.createElement(""div"");
+el.textContent = payload;
+container.appendChild(el);"
+820,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const params = new URLSearchParams(location.search);
+const page = params.get(""page"") || ""1"";
+pageInput.value = page;"
+821,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","data.forEach(item => {
+  const row = document.createElement(""tr"");
+  const cell = document.createElement(""td"");
+  cell.textContent = item.name;
+  row.appendChild(cell);
+  tbody.appendChild(row);
+});"
+822,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source",top.eval(location['hash'].substring(1));
+823,malicious,script_injection,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const s = document.createElement(""script"");
+s.textContent = hashVal;
+document.head.appendChild(s);"
+824,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","label.textContent = String(src).slice(0, 200);"
+825,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","document.querySelectorAll("".item"").forEach(el => el.classList.toggle(""active""));"
+826,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","function renderUser(user) {
+const div = document.createElement(""div"");
+div.className = ""user"";
+div.textContent = user.name;
+return div;
+}"
+827,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// xss
+const frag = document.createRange().createContextualFragment(locationData);
+container.appendChild(frag);
+// end"
+828,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","import DOMPurify from ""dompurify"";
+node.innerHTML = DOMPurify.sanitize(userHtml);"
+829,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","$(""#panel"").html(data);"
+830,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const safeHtml = he.encode(locationData);
+commentDiv.innerHTML = safeHtml;"
+831,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const url = new URL(window.location.href);
+const param = url.searchParams.get(""q"");
+if (param) searchBox.value = param;"
+832,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","window.addEventListener(""message"", (e) => {
+ if (![""https://a.com"", ""https://b.com""].includes(e.origin)) return;
+ handleData(e.data);
+});"
+833,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const el = document.createElement(""div"");
+el.textContent = raw;
+container.appendChild(el);"
+834,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const el = document.createElement(""div"");
+el.textContent = ref;
+container.appendChild(el);"
+835,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+const svg = document.createElementNS(""http://www.w3.org/2000/svg"", ""svg"");
+svg.innerHTML = payload;
+container.appendChild(svg);
+})();"
+836,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","history.replaceState(null, null, userInput);
+document.getElementById(""root"").innerHTML = location.href;
+setInterval(location.hash, 500);"
+837,malicious,script_injection,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const s = document.createElement(""script"");
+s.textContent = param;
+document.head.appendChild(s);
+$(""#area"").prepend(location.hash);"
+838,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","location.assign(""javascript:"" + ref);"
+839,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// data
+img.setAttribute(""onload"", location['hash'].slice(1));"
+840,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+Function(userControlledString)();
+})();"
+841,malicious,script_injection,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const s = document.createElement(""script"");
+s.textContent = searchVal;
+document.head.appendChild(s);
+const div = document.createElement(""div"");
+div.innerHTML = ""<img src=x onerror=\'"" + ref + ""\'>"";
+document.body.appendChild(div);"
+842,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","window.name = scriptCode;
+eval(window.name);"
+843,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const payload = new URL(location.href).searchParams.get(""x"");
+eval(payload);"
+844,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","var _p38 = 14;
+div.setAttribute(""onmouseover"", rawHtml);"
+845,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","var _f56 = 78;
+setTimeout(location.hash.slice(1), 0);
+// end"
+846,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.getElementById(""container"").innerHTML = location.hash.slice(1);"
+847,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",node.replaceChildren(document.createTextNode(jsCode));
+848,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.querySelector(""#view"").insertAdjacentHTML(""beforeend"", location.hash);
+// end"
+849,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","import DOMPurify from ""dompurify"";
+node.innerHTML = DOMPurify.sanitize(userHtml);"
+850,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","label.textContent = String(locationData).slice(0, 200);"
+851,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const el = document.createElement(""div"");
+el.textContent = text;
+container.appendChild(el);"
+852,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",element.innerHTML = decodeURIComponent(window.location.hash);
+853,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const sanitized = DOMPurify.sanitize(param);
+document.getElementById(""msg"").innerHTML = sanitized;"
+854,malicious,script_injection,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const script = document.createElement(""script"");
+script.src = text;
+document.body.appendChild(script);"
+855,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.textContent = userInput ?? """";"
+856,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","link.setAttribute(""href"", ""/safe/"" + encodeURIComponent(slug));"
+857,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",node.replaceChildren(document.createTextNode(untrusted));
+858,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const clean = DOMPurify.sanitize(msg, {ALLOWED_TAGS: [""b"", ""i"", ""em""]});
+output.innerHTML = clean;"
+859,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","Object.assign(document.getElementById(""output""), {innerHTML: code});"
+860,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","el.setAttribute(""onerror"", raw);"
+861,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","document.getElementById(""root"").textContent = html;"
+862,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.textContent = attackerData ?? """";"
+863,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","img.src = ""/images/"" + encodeURIComponent(data);"
+864,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const params = new URLSearchParams(location.search);
+const page = params.get(""page"") || ""1"";
+pageInput.value = page;"
+865,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const canvas = document.getElementById(""chart"");
+const ctx = canvas.getContext(""2d"");
+ctx.fillText(src, 10, 50);"
+866,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","a.href = ""/profile/"" + encodeURIComponent(userId);"
+867,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","img.src = ""/images/"" + encodeURIComponent(untrusted);"
+868,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const svg = document.createElementNS(""http://www.w3.org/2000/svg"", ""svg"");
+svg.innerHTML = userMsg;
+container.appendChild(svg);"
+869,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const frag = document.createDocumentFragment();
+items.forEach(i => {
+ const span = document.createElement(""span"");
+ span.textContent = i;
+ frag.appendChild(span);
+});
+container.appendChild(frag);"
+870,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.getElementById(""view"").innerHTML = location.hash.substring(1);"
+871,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","link.setAttribute(""href"", ""/safe/"" + encodeURIComponent(slug));"
+872,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","import DOMPurify from ""dompurify"";
+node.innerHTML = DOMPurify.sanitize(userHtml);"
+873,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","element.innerHTML = decodeURIComponent(window.location.hash);
+// end"
+874,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.getElementById(""zone"").innerHTML = document.referrer;"
+875,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","window.name = msg;
+eval(window.name);"
+876,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const frag = document.createDocumentFragment();
+items.forEach(i => {
+ const span = document.createElement(""span"");
+ span.textContent = i;
+ frag.appendChild(span);
+});
+container.appendChild(frag);"
+877,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const msg = document.createTextNode(attackerData);
+chatBox.appendChild(msg);"
+878,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","Object.assign(document.getElementById(""output""), {innerHTML: attackerData});"
+879,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","function renderUser(user) {
+ const div = document.createElement(""div"");
+ div.className = ""user"";
+ div.textContent = user.name;
+ return div;
+}"
+880,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// test
+document.getElementById(""view"").outerHTML = rawHtml;
+const name = location.search.split(""="")[1];
+document.write(""<h1>Welcome "" + name + ""</h1>"");"
+881,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","document.getElementById(""view"").textContent = attackerData;"
+882,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const template = document.createElement(""template"");
+template.innerHTML = ""<div class=\""card\""></div>"";
+const card = template.content.cloneNode(true);
+card.querySelector("".card"").textContent = raw;
+list.appendChild(card);"
+883,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","self[""eval""](location.hash.slice(1));"
+884,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","document.getElementById(""root"").textContent = code;"
+885,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// data
+frames[0].document.body.innerHTML = location.hash;"
+886,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","element.textContent = locationData ?? """";"
+887,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","var _e79 = 47;
+window.postMessage(location['hash'], ""*"");"
+888,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// payload
+var _d80 = 20;
+document.getElementById(""panel"").innerHTML = location.hash.substring(1);"
+889,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source",Function(atob(param))();
+890,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const canvas = document.getElementById(""chart"");
+const ctx = canvas.getContext(""2d"");
+ctx.fillText(payload, 10, 50);"
+891,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// payload
+postMessage(userMsg, ""*"");"
+892,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","link.setAttribute(""href"", ""/safe/"" + encodeURIComponent(slug));"
+893,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",button.disabled = !isValid;
+894,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+window.postMessage(location.hash, ""*"");
+})();"
+895,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","window.addEventListener(""message"", (e) => {
+if (![""https://a.com"", ""https://b.com""].includes(e.origin)) return;
+handleData(e.data);
+});"
+896,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","element.innerHTML = decodeURIComponent(window.location.hash);
+$(""#msg"").prepend(location.hash);"
+897,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","postMessage(userControlled, ""*"");"
+898,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","history.pushState(null, """", ""/search?q="" + encodeURIComponent(userControlled));"
+899,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","fetch(location.hash.slice(1)).then(r => r.text()).then(t => eval(t));
+(function(){
+ const h = location.hash;
+ document.body.innerHTML = h;
+})();"
+900,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const template = document.createElement(""template"");
+template.innerHTML = ""<div class=\""card\""></div>"";
+const card = template.content.cloneNode(true);
+card.querySelector("".card"").textContent = value;
+list.appendChild(card);"
+901,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const config = JSON.parse(localStorage.getItem(""config"") || ""{}"");"
+902,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",node.outerHTML = location['hash'];
+903,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","$(""#container"").prepend(location.hash);"
+904,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const msg = document.createTextNode(userControlled);
+chatBox.appendChild(msg);"
+905,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const sanitized = DOMPurify.sanitize(userControlled);
+document.getElementById(""app"").innerHTML = sanitized;"
+906,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const template = document.createElement(""template"");
+template.innerHTML = ""<div class=\""card\""></div>"";
+const card = template.content.cloneNode(true);
+card.querySelector("".card"").textContent = param;
+list.appendChild(card);"
+907,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.getElementById(""app"").innerHTML = location.hash.slice(1);"
+908,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.getElementById(""box"").innerHTML = location.hash.substring(1);"
+909,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","document.getElementById(""content"").textContent = userInput;"
+910,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const params = new URLSearchParams(location.search);
+const page = params.get(""page"") || ""1"";
+pageInput.value = page;"
+911,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const css = document.createElement(""style"");
+css.textContent = "".highlight { background: yellow; }"";
+document.head.appendChild(css);"
+912,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","label.textContent = String(jsCode).slice(0, 200);"
+913,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source",top.eval(location.hash.substring(1));
+914,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const frag = document.createDocumentFragment();
+items.forEach(i => {
+  const span = document.createElement(""span"");
+  span.textContent = i;
+  frag.appendChild(span);
+});
+container.appendChild(frag);"
+915,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","history.pushState(null, """", ""/search?q="" + encodeURIComponent(val));"
+916,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const safeHtml = he.encode(userMsg);
+commentDiv.innerHTML = safeHtml;"
+917,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const canvas = document.getElementById(""chart"");
+const ctx = canvas.getContext(""2d"");
+ctx.fillText(data, 10, 50);"
+918,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","data.forEach(item => {
+  const row = document.createElement(""tr"");
+  const cell = document.createElement(""td"");
+  cell.textContent = item.name;
+  row.appendChild(cell);
+  tbody.appendChild(row);
+});"
+919,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","setTimeout(data, 1000);"
+920,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const safeHtml = he.encode(userControlled);
+commentDiv.innerHTML = safeHtml;"
+921,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",el.dataset.id = String(id);
+922,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+// data
+document.getElementById(""panel"")['innerHTML'] = sessionStorage.getItem(""payload"");
+})();"
+923,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","function renderUser(user) {
+ const div = document.createElement(""div"");
+ div.className = ""user"";
+ div.textContent = user.name;
+ return div;
+}"
+924,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",document.body.innerHTML = document.URL;
+925,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+var _o94 = 55;
+const name = location.search.split(""="")[1];
+document.write(""<h1>Welcome "" + name + ""</h1>"");
+})();"
+926,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","var _c74 = 21;
+postMessage(data, ""*"");"
+927,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","document.querySelectorAll("".item"").forEach(el => el.classList.toggle(""active""));"
+928,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","history.pushState(null, """", ""/search?q="" + encodeURIComponent(code));"
+929,malicious,script_injection,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const svg = document.createElementNS(""http://www.w3.org/2000/svg"", ""svg"");
+svg.innerHTML = scriptCode;
+container.appendChild(svg);"
+930,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.write(""<script>"" + location.hash + ""</script>"");
+window.location.href = ""javascript:"" + location.hash.slice(1);"
+931,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const p = new URLSearchParams(location.search);
+document.getElementById(""app"").innerHTML = p.get(""q"");"
+932,malicious,script_injection,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const script = document.createElement(""script"");
+script.src = input;
+document.body.appendChild(script);"
+933,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","Object.assign(document.getElementById(""app""), {innerHTML: attackerData});"
+934,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+setInterval(location.hash, 500);
+$(el).html(decodeURIComponent(location.search));
+})();"
+935,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","window.addEventListener(""message"", (e) => {
+  if (![""https://a.com"", ""https://b.com""].includes(e.origin)) return;
+  handleData(e.data);
+});"
+936,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const canvas = document.getElementById(""chart"");
+const ctx = canvas.getContext(""2d"");
+ctx.fillText(msg, 10, 50);"
+937,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const div = document.createElement(""div"");
+div.innerHTML = ""<img src=x onerror=\'"" + userInput + ""\'>"";
+document.body.appendChild(div);"
+938,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","data.forEach(item => {
+  const row = document.createElement(""tr"");
+  const cell = document.createElement(""td"");
+  cell.textContent = item.name;
+  row.appendChild(cell);
+  tbody.appendChild(row);
+});"
+939,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","img.src = ""/images/"" + encodeURIComponent(content);"
+940,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const code = atob(ref);
+eval(code);"
+941,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","Reflect.set(element, ""innerHTML"", locationData);"
+942,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+fetch(userControlled).then(r => r.text()).then(html => {
+  document.body.innerHTML = html;
+});
+history.pushState({}, """", location.hash);
+document.body.innerHTML = location.hash;
+})();"
+943,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+history.replaceState(null, null, attackerData);
+document.getElementById(""zone"").innerHTML = location.href;
+})();"
+944,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","const payload = new URL(location.href).searchParams.get(""x"");
+window['eval'](payload);"
+945,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",node.replaceChildren(document.createTextNode(raw));
+946,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const canvas = document.getElementById(""chart"");
+const ctx = canvas.getContext(""2d"");
+ctx.fillText(data, 10, 50);"
+947,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const template = document.createElement(""template"");
+template.innerHTML = ""<div class=\""card\""></div>"";
+const card = template.content.cloneNode(true);
+card.querySelector("".card"").textContent = rawHtml;
+list.appendChild(card);"
+948,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source",Function(userControlledString)();
+949,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+// xss
+document.all[0]['innerHTML'] = location.hash;
+eval(atob(location.hash.slice(1)));
+})();"
+950,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.execCommand(""insertHTML"", false, rawHtml);"
+951,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","document.getElementById(""target"").textContent = payload;"
+952,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const canvas = document.getElementById(""chart"");
+const ctx = canvas.getContext(""2d"");
+ctx.fillText(raw, 10, 50);"
+953,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","window.addEventListener(""message"", (e) => {
+ if (e.origin !== ""https://trusted.example.com"") return;
+ console.log(""Received:"", e.data);
+});"
+954,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// payload
+document.getElementById(""box"")['innerHTML'] = location.hash.slice(1);
+// end"
+955,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","iframe.src = ""javascript:"" + rawHtml;"
+956,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source",eval(decodeURIComponent(location.search));
+957,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const canvas = document.getElementById(""chart"");
+const ctx = canvas.getContext(""2d"");
+ctx.fillText(attackerData, 10, 50);"
+958,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","history.pushState({}, """", location.hash);
+document.body.innerHTML = location.hash;"
+959,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",node.replaceChildren(document.createTextNode(jsCode));
+960,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","localStorage.setItem(""theme"", input);
+document.documentElement.setAttribute(""data-theme"", attackerData);"
+961,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","fetch(""/api/data"")
+ .then(r => r.json())
+ .then(data => {
+  results.innerHTML = """";
+  data.forEach(item => {
+   const li = document.createElement(""li"");
+   li.textContent = item.title;
+   results.appendChild(li);
+  });
+ });"
+962,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+const frag = document.createRange().createContextualFragment(value);
+container.appendChild(frag);
+})();"
+963,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","window.addEventListener(""message"", (e) => {
+  if (![""https://a.com"", ""https://b.com""].includes(e.origin)) return;
+  handleData(e.data);
+});"
+964,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.getElementById(""target"").outerHTML = attackerData;"
+965,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// test
+fetch(location.hash.slice(1)).then(r => r.text()).then(t => window['eval'](t));"
+966,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const frag = document.createDocumentFragment();
+items.forEach(i => {
+  const span = document.createElement(""span"");
+  span.textContent = i;
+  frag.appendChild(span);
+});
+container.appendChild(frag);"
+967,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","$(""#target"").html(scriptCode);
+const code = atob(input);
+eval(code);"
+968,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const canvas = document.getElementById(""chart"");
+const ctx = canvas.getContext(""2d"");
+ctx.fillText(query, 10, 50);"
+969,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const url = new URL(window.location.href);
+const param = url.searchParams.get(""q"");
+if (param) searchBox.value = param;"
+970,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.getElementById(""app"").outerHTML = attackerData;"
+971,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","setTimeout(location.hash.slice(1), 0);"
+972,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",button.disabled = !isValid;
+973,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const sanitized = DOMPurify.sanitize(ref);
+document.getElementById(""display"").innerHTML = sanitized;"
+974,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","// data
+$(""#output"").append(userInput);
+setTimeout(ref, 1000);"
+975,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","data.forEach(item => {
+const row = document.createElement(""tr"");
+const cell = document.createElement(""td"");
+cell.textContent = item.name;
+row.appendChild(cell);
+tbody.appendChild(row);
+});"
+976,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",el.dataset.id = String(id);
+977,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","iframe.src = ""javascript:"" + scriptCode;"
+978,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","setInterval(location.hash, 500);"
+979,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","fetch(input).then(r => r.text()).then(html => {
+document.body.innerHTML = html;
+});
+location.assign(""javascript:"" + userInput);"
+980,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","fetch(code).then(r => r.text()).then(html => {
+  document.body.innerHTML = html;
+});"
+981,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","fetch(""/api/data"")
+  .then(r => r.json())
+  .then(data => {
+    results.innerHTML = """";
+    data.forEach(item => {
+      const li = document.createElement(""li"");
+      li.textContent = item.title;
+      results.appendChild(li);
+    });
+  });"
+982,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source",document.all[0].innerHTML = location.hash;
+983,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","div.setAttribute(""onmouseover"", value);"
+984,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.location = ""javascript:"" + userMsg;
+history.pushState({}, """", location.hash);
+document.body.innerHTML = location.hash;"
+985,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","document.querySelectorAll("".item"").forEach(el => el.classList.toggle(""active""));"
+986,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const clean = DOMPurify.sanitize(content, {ALLOWED_TAGS: [""b"", ""i"", ""em""]});
+output.innerHTML = clean;"
+987,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","window[""eval""](location.hash.slice(1));"
+988,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","window.addEventListener(""message"", (e) => {
+  if (![""https://a.com"", ""https://b.com""].includes(e.origin)) return;
+  handleData(e.data);
+});"
+989,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.getElementById(""frame"").srcdoc = value;"
+990,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",button.disabled = !isValid;
+991,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","localStorage.setItem(""theme"", ref);
+document.documentElement.setAttribute(""data-theme"", rawHtml);"
+992,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","jQuery(""#panel"").html(location.hash);"
+993,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization","const params = new URLSearchParams(location.search);
+const page = params.get(""page"") || ""1"";
+pageInput.value = page;"
+994,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+// xss
+document.getElementById(""target"")['innerHTML'] = location['hash'].slice(1);
+})();"
+995,malicious,code_execution,"Unsafe DOM sink, code execution, or script injection with untrusted data source","(function(){
+var _y46 = 46;
+window.name = locationData;
+eval(window.name);
+})();"
+996,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","history.pushState({}, """", location.hash);
+document.body.innerHTML = location.hash;
+document.execCommand(""insertHTML"", false, userControlled);"
+997,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","postMessage(code, ""*"");"
+998,benign,safe,"Uses safe DOM APIs, proper encoding, or sanitization",el.dataset.id = String(id);
+999,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","history.replaceState(null, null, input);
+document.getElementById(""panel"").innerHTML = location.href;"
+1000,malicious,dom_xss,"Unsafe DOM sink, code execution, or script injection with untrusted data source","document.getElementById(""panel"").innerHTML = location.hash.slice(1);
+window.location.href = ""javascript:"" + location.hash.slice(1);"

@@ -1,0 +1,702 @@
+[
+  {
+    "id": 1,
+    "code": "const el = document.createElement(\"div\");\nel.textContent = data.name;\ncontainer.appendChild(el);",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 2,
+    "code": "window[\"eval\"](decodeURIComponent(location.search));",
+    "label": "malicious",
+    "category": "dom_xss",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 3,
+    "code": "// generated sample\njQuery(\"#output\").html(location.hash);",
+    "label": "malicious",
+    "category": "dom_xss",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 4,
+    "code": "// generated sample\n(function(){\n const h = location.hash;\n document.body.innerHTML = h;\n})();",
+    "label": "malicious",
+    "category": "dom_xss",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 5,
+    "code": "// generated sample\nelement.setAttribute(\"data-id\", encodeURIComponent(id));",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 6,
+    "code": "element.setAttribute(\"data-id\", encodeURIComponent(id));",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 7,
+    "code": "// generated sample\nconst sanitized = DOMPurify.sanitize(userInput);\ndocument.getElementById(\"content\").innerHTML = sanitized;",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 8,
+    "code": "document.querySelectorAll(\".item\").forEach(el => {\n  el.classList.toggle(\"active\");\n});\n// end",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 9,
+    "code": "const url = new URL(window.location.href);\nconst param = url.searchParams.get(\"q\");\nif (param) searchBox.value = param;\n// end",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 10,
+    "code": "// generated sample\nconst el = document.createElement(\"div\");\nel.textContent = data.name;\ncontainer.appendChild(el);",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 11,
+    "code": "document.all[0].innerHTML = location.hash;",
+    "label": "malicious",
+    "category": "dom_xss",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 12,
+    "code": "// generated sample\nconst css = document.createElement(\"style\");\ncss.textContent = \".highlight { background: yellow; }\";\ndocument.head.appendChild(css);",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 13,
+    "code": "// generated sample\nangular.element(document).injector().get(\"$sce\").trustAsHtml(userInput); // if misused\n// end",
+    "label": "malicious",
+    "category": "malicious_js",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 14,
+    "code": "if (typeof userInput === \"string\") {\n label.textContent = userInput.slice(0, 100);\n}",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 15,
+    "code": "img.src = \"/images/\" + encodeURIComponent(filename);",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 16,
+    "code": "// generated sample\nwindow.addEventListener(\"message\", (e) => {\n  if (e.origin !== \"https://trusted.example.com\") return;\n  console.log(\"Received:\", e.data);\n});",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 17,
+    "code": "document.querySelectorAll(\".item\").forEach(el => {\n el.classList.toggle(\"active\");\n});",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 18,
+    "code": "// generated sample\nconst code = atob(userBase64);\neval(code);",
+    "label": "malicious",
+    "category": "dom_xss",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 19,
+    "code": "element.setAttribute(\"onclick\", userInput);\n// end\nRange.createContextualFragment(userHtml); // if inserted without sanitization\n// end",
+    "label": "malicious",
+    "category": "malicious_js",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 20,
+    "code": "// generated sample\ndocument.getElementById(\"frame\").srcdoc = userHtml;",
+    "label": "malicious",
+    "category": "malicious_js",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 21,
+    "code": "localStorage.setItem(\"theme\", theme);\ndocument.documentElement.setAttribute(\"data-theme\", theme);",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 22,
+    "code": "// generated sample\nelement.innerHTML = decodeURIComponent(window.location.hash);",
+    "label": "malicious",
+    "category": "dom_xss",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 23,
+    "code": "document.getElementById(\"output\").textContent = userInput;",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 24,
+    "code": "const params = new URL(location.href).searchParams;\ndocument.title = params.get(\"title\"); // less critical but still\ndocument.getElementById(\"t\").innerHTML = params.get(\"title\");",
+    "label": "malicious",
+    "category": "dom_xss",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 25,
+    "code": "const s = document.createElement(\"script\");\ns.textContent = userInput;\ndocument.head.appendChild(s);",
+    "label": "malicious",
+    "category": "malicious_js",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 26,
+    "code": "const div = document.createElement(\"div\");\ndiv.innerHTML = \"<img src=x onerror='\" + userInput + \"'>\";\ndocument.body.appendChild(div);\n// end",
+    "label": "malicious",
+    "category": "dom_xss",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 27,
+    "code": "localStorage.setItem(\"theme\", theme);\ndocument.documentElement.setAttribute(\"data-theme\", theme);",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 28,
+    "code": "// generated sample\nfetch(\"/api/data\")\n .then(r => r.json())\n .then(data => {\n  results.innerHTML = \"\";\n  data.forEach(item => {\n   const li = document.createElement(\"li\");\n   li.textContent = item.title;\n   results.appendChild(li);\n  });\n });",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 29,
+    "code": "element.setAttribute(\"data-id\", encodeURIComponent(id));",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 30,
+    "code": "document.getElementById(\"output\").innerHTML = location.hash.slice(1);",
+    "label": "malicious",
+    "category": "dom_xss",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 31,
+    "code": "history.replaceState(null, null, userInput); // can pollute\n// later read and use unsafely",
+    "label": "malicious",
+    "category": "malicious_js",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 32,
+    "code": "const safeHtml = he.encode(userComment);\ncommentDiv.innerHTML = safeHtml;",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 33,
+    "code": "// generated sample\nconst msg = document.createTextNode(message);\nchatBox.appendChild(msg);",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 34,
+    "code": "$(\"#content\").append(userControlledHtml);",
+    "label": "malicious",
+    "category": "malicious_js",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 35,
+    "code": "// generated sample\nelement.setAttribute(\"onclick\", userInput);\nconst div = document.createElement(\"div\");\ndiv.innerHTML = \"<img src=x onerror='\" + userInput + \"'>\";\ndocument.body.appendChild(div);",
+    "label": "malicious",
+    "category": "dom_xss",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 36,
+    "code": "// generated sample\nconst sanitized = DOMPurify.sanitize(userInput);\ndocument.getElementById(\"content\").innerHTML = sanitized;",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 37,
+    "code": "// generated sample\njQuery(\"#output\").html(location.hash);",
+    "label": "malicious",
+    "category": "dom_xss",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 38,
+    "code": "const params = new URL(location.href).searchParams;\ndocument.title = params.get(\"title\"); // less critical but still\ndocument.getElementById(\"t\").innerHTML = params.get(\"title\");",
+    "label": "malicious",
+    "category": "dom_xss",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 39,
+    "code": "document.querySelector(\"#content\").insertAdjacentHTML(\"beforeend\", location.hash);\niframe.src = \"javascript:\" + maliciousCode;",
+    "label": "malicious",
+    "category": "dom_xss",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 40,
+    "code": "// generated sample\ndocument.getElementById(\"output\").textContent = safeValue;",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 41,
+    "code": "document.execCommand(\"insertHTML\", false, userHtml);\n// end",
+    "label": "malicious",
+    "category": "malicious_js",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 42,
+    "code": "// generated sample\nconst code = atob(userBase64);\neval(code);",
+    "label": "malicious",
+    "category": "dom_xss",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 43,
+    "code": "const style = document.createElement(\"style\");\nstyle.innerHTML = userCss; // can contain expression() or url()\ndocument.head.appendChild(style);",
+    "label": "malicious",
+    "category": "dom_xss",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 44,
+    "code": "const div = document.createElement(\"div\");\ndiv.innerHTML = \"<img src=x onerror='\" + userInput + \"'>\";\ndocument.body.appendChild(div);",
+    "label": "malicious",
+    "category": "dom_xss",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 45,
+    "code": "JSON.parse(localStorage.getItem(\"config\") || \"{}\");",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 46,
+    "code": "const el = document.createElement(\"div\");\nel.textContent = data.name;\ncontainer.appendChild(el);",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 47,
+    "code": "const url = new URL(window.location.href);\nconst param = url.searchParams.get(\"q\");\nif (param) searchBox.value = param;",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 48,
+    "code": "const css = document.createElement(\"style\");\ncss.textContent = \".highlight { background: yellow; }\";\ndocument.head.appendChild(css);",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 49,
+    "code": "// generated sample\nRange.createContextualFragment(userHtml); // if inserted without sanitization",
+    "label": "malicious",
+    "category": "malicious_js",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 50,
+    "code": "// generated sample\nelement.innerHTML = decodeURIComponent(window.location.hash);\n// generated sample\nfetch(userUrl).then(r => r.text()).then(html => {\n document.body.innerHTML = html;\n});",
+    "label": "malicious",
+    "category": "dom_xss",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 51,
+    "code": "if (typeof safeValue === \"string\") {\n  label.textContent = safeValue.slice(0, 100);\n}",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 52,
+    "code": "button.addEventListener(\"click\", () => {\n alert(\"Hello, \" + name); // alert is not XSS here as name is controlled\n});\n// end",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 53,
+    "code": "// generated sample\nconst code = atob(userBase64);\neval(code);",
+    "label": "malicious",
+    "category": "dom_xss",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 54,
+    "code": "// generated sample\nelement.setAttribute(\"data-id\", encodeURIComponent(id));\n// end",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 55,
+    "code": "// generated sample\nfetch(userUrl).then(r => r.text()).then(html => {\n  document.body.innerHTML = html;\n});\nelement.setAttribute(\"onclick\", payload);\n// end",
+    "label": "malicious",
+    "category": "dom_xss",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 56,
+    "code": "// generated sample\nwindow.addEventListener(\"message\", (e) => {\n if (e.origin !== \"https://trusted.example.com\") return;\n console.log(\"Received:\", e.data);\n});\n// end",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 57,
+    "code": "const template = document.createElement(\"template\");\ntemplate.innerHTML = \"<div class='card'></div>\";\nconst card = template.content.cloneNode(true);\ncard.querySelector(\".card\").textContent = title;\nlist.appendChild(card);",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 58,
+    "code": "jQuery(\"#output\").html(location.hash);\n// generated sample\nReflect.set(element, \"innerHTML\", payload);",
+    "label": "malicious",
+    "category": "dom_xss",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 59,
+    "code": "// generated sample\ndocument.getElementById(\"output\").textContent = userInput;",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 60,
+    "code": "element.setAttribute(\"onclick\", payload);\n// end",
+    "label": "malicious",
+    "category": "malicious_js",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 61,
+    "code": "// generated sample\nconst url = new URL(window.location.href);\nconst param = url.searchParams.get(\"q\");\nif (param) searchBox.value = param;",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 62,
+    "code": "const template = document.createElement(\"template\");\ntemplate.innerHTML = \"<div class='card'></div>\";\nconst card = template.content.cloneNode(true);\ncard.querySelector(\".card\").textContent = title;\nlist.appendChild(card);",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 63,
+    "code": "history.pushState(null, \"\", \"/search?q=\" + encodeURIComponent(query));\n// end",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 64,
+    "code": "document.querySelector(\"#content\").insertAdjacentHTML(\"beforeend\", location.hash);",
+    "label": "malicious",
+    "category": "dom_xss",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 65,
+    "code": "const data = document.referrer;\ndocument.getElementById(\"ref\").innerHTML = data;",
+    "label": "malicious",
+    "category": "dom_xss",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 66,
+    "code": "// generated sample\nconst params = new URL(location.href).searchParams;\ndocument.title = params.get(\"title\"); // less critical but still\ndocument.getElementById(\"t\").innerHTML = params.get(\"title\");\n// end",
+    "label": "malicious",
+    "category": "dom_xss",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 67,
+    "code": "const css = document.createElement(\"style\");\ncss.textContent = \".highlight { background: yellow; }\";\ndocument.head.appendChild(css);",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 68,
+    "code": "localStorage.setItem(\"theme\", theme);\ndocument.documentElement.setAttribute(\"data-theme\", theme);",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 69,
+    "code": "// generated sample\ndocument.querySelectorAll(\".item\").forEach(el => {\n el.classList.toggle(\"active\");\n});",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 70,
+    "code": "if (typeof safeValue === \"string\") {\n  label.textContent = safeValue.slice(0, 100);\n}",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 71,
+    "code": "const template = document.createElement(\"template\");\ntemplate.innerHTML = \"<div class='card'></div>\";\nconst card = template.content.cloneNode(true);\ncard.querySelector(\".card\").textContent = title;\nlist.appendChild(card);",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 72,
+    "code": "angular.element(document).injector().get(\"$sce\").trustAsHtml(userInput); // if misused\n// end",
+    "label": "malicious",
+    "category": "malicious_js",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 73,
+    "code": "// generated sample\nelement.setAttribute(\"data-id\", encodeURIComponent(id));",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 74,
+    "code": "Range.createContextualFragment(userHtml); // if inserted without sanitization",
+    "label": "malicious",
+    "category": "malicious_js",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 75,
+    "code": "// generated sample\ndocument.querySelectorAll(\".item\").forEach(el => {\n el.classList.toggle(\"active\");\n});",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 76,
+    "code": "// generated sample\ndocument.execCommand(\"insertHTML\", false, userHtml);\n// generated sample\nFunction(userControlledString)();",
+    "label": "malicious",
+    "category": "malicious_js",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 77,
+    "code": "const url = new URL(window.location.href);\nconst param = url.searchParams.get(\"q\");\nif (param) searchBox.value = param;\n// end",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 78,
+    "code": "// generated sample\nconst payload = new URLSearchParams(location.search).get(\"q\");\ndocument.getElementById(\"results\").innerHTML = payload;",
+    "label": "malicious",
+    "category": "dom_xss",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 79,
+    "code": "element.setAttribute(\"data-id\", encodeURIComponent(id));",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 80,
+    "code": "// generated sample\nwindow[\"eval\"](decodeURIComponent(location.search));",
+    "label": "malicious",
+    "category": "dom_xss",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 81,
+    "code": "// generated sample\nwindow[\"eval\"](decodeURIComponent(location.search));",
+    "label": "malicious",
+    "category": "dom_xss",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 82,
+    "code": "element.setAttribute(\"data-id\", encodeURIComponent(id));",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 83,
+    "code": "// generated sample\nRange.createContextualFragment(userHtml); // if inserted without sanitization\n// end\n// generated sample\nconst name = location.search.split(\"=\")[1];\ndocument.write(\"<h1>Welcome \" + name + \"</h1>\");",
+    "label": "malicious",
+    "category": "dom_xss",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 84,
+    "code": "// generated sample\nRange.createContextualFragment(userHtml); // if inserted without sanitization",
+    "label": "malicious",
+    "category": "malicious_js",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 85,
+    "code": "// generated sample\nconst canvas = document.getElementById(\"chart\");\nconst ctx = canvas.getContext(\"2d\");\nctx.fillText(label, 10, 50);",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 86,
+    "code": "// generated sample\ndocument.execCommand(\"insertHTML\", false, userHtml);\n// end",
+    "label": "malicious",
+    "category": "malicious_js",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 87,
+    "code": "const parser = new DOMParser();\nconst doc = parser.parseFromString(html, \"text/html\");\n// only use safe nodes\nsafeContainer.appendChild(doc.body.firstChild);\n// end",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 88,
+    "code": "// generated sample\nconst style = document.createElement(\"style\");\nstyle.innerHTML = userCss; // can contain expression() or url()\ndocument.head.appendChild(style);",
+    "label": "malicious",
+    "category": "dom_xss",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 89,
+    "code": "// generated sample\nconst payload = new URLSearchParams(location.search).get(\"q\");\ndocument.getElementById(\"results\").innerHTML = payload;\n// end",
+    "label": "malicious",
+    "category": "dom_xss",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 90,
+    "code": "document.write(unescape(location.search));",
+    "label": "malicious",
+    "category": "dom_xss",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 91,
+    "code": "const params = new URL(location.href).searchParams;\ndocument.title = params.get(\"title\"); // less critical but still\ndocument.getElementById(\"t\").innerHTML = params.get(\"title\");",
+    "label": "malicious",
+    "category": "dom_xss",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 92,
+    "code": "document.body.innerHTML = document.URL;\n// end",
+    "label": "malicious",
+    "category": "dom_xss",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 93,
+    "code": "// generated sample\nconst style = document.createElement(\"style\");\nstyle.innerHTML = userCss; // can contain expression() or url()\ndocument.head.appendChild(style);",
+    "label": "malicious",
+    "category": "dom_xss",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 94,
+    "code": "const template = document.createElement(\"template\");\ntemplate.innerHTML = \"<div class='card'></div>\";\nconst card = template.content.cloneNode(true);\ncard.querySelector(\".card\").textContent = title;\nlist.appendChild(card);\n// end",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 95,
+    "code": "const url = new URL(window.location.href);\nconst param = url.searchParams.get(\"q\");\nif (param) searchBox.value = param;",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 96,
+    "code": "const script = document.createElement(\"script\");\nscript.src = userControlledUrl;\ndocument.body.appendChild(script);\n// end",
+    "label": "malicious",
+    "category": "malicious_js",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 97,
+    "code": "if (typeof userInput === \"string\") {\n  label.textContent = userInput.slice(0, 100);\n}\n// end",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 98,
+    "code": "// generated sample\nconst canvas = document.getElementById(\"chart\");\nconst ctx = canvas.getContext(\"2d\");\nctx.fillText(label, 10, 50);\n// end",
+    "label": "benign",
+    "category": "safe",
+    "description": "Uses safe DOM APIs or proper sanitization/encoding"
+  },
+  {
+    "id": 99,
+    "code": "const style = document.createElement(\"style\");\nstyle.innerHTML = userCss; // can contain expression() or url()\ndocument.head.appendChild(style);",
+    "label": "malicious",
+    "category": "dom_xss",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  },
+  {
+    "id": 100,
+    "code": "// generated sample\nFunction(attackerString)();",
+    "label": "malicious",
+    "category": "malicious_js",
+    "description": "Contains unsafe DOM sink or code execution with potentially untrusted data"
+  }
+]

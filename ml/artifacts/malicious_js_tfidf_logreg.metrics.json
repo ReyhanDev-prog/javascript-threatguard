@@ -1,0 +1,68 @@
+{
+  "dataset_path": "D:\\data\\reyhan\\javascript-threatguard\\database\\malicious_js_dom_xss_dataset.csv",
+  "total_rows": 100,
+  "labels": {
+    "benign": 50,
+    "malicious": 50
+  },
+  "categories": {
+    "dom_xss": 34,
+    "malicious_js": 16,
+    "safe": 50
+  },
+  "train_rows": 80,
+  "test_rows": 20,
+  "cv_folds": 5,
+  "cv_accuracy_mean": 0.95,
+  "cv_accuracy_std": 0.0316,
+  "cv_f1_mean": 0.9497,
+  "cv_f1_std": 0.0319,
+  "holdout_accuracy": 0.9,
+  "holdout_precision": 0.9,
+  "holdout_recall": 0.9,
+  "holdout_f1": 0.9,
+  "confusion_matrix": [
+    [
+      9,
+      1
+    ],
+    [
+      1,
+      9
+    ]
+  ],
+  "classification_report": {
+    "benign": {
+      "precision": 0.9,
+      "recall": 0.9,
+      "f1-score": 0.9,
+      "support": 10.0
+    },
+    "malicious": {
+      "precision": 0.9,
+      "recall": 0.9,
+      "f1-score": 0.9,
+      "support": 10.0
+    },
+    "accuracy": 0.9,
+    "macro avg": {
+      "precision": 0.9,
+      "recall": 0.9,
+      "f1-score": 0.9,
+      "support": 20.0
+    },
+    "weighted avg": {
+      "precision": 0.9,
+      "recall": 0.9,
+      "f1-score": 0.9,
+      "support": 20.0
+    }
+  },
+  "artifact_path": "D:\\data\\reyhan\\javascript-threatguard\\ml\\artifacts\\malicious_js_tfidf_logreg.joblib",
+  "trained_at": "2026-12-17T05:33:32.129224+00:00",
+  "notes": [
+    "Dataset is small (100 rows) and mixed (malicious_js + dom_xss categories) so metrics are only a baseline/demo, not production-quality proof.",
+    "Final serving model is trained on all rows after CV/holdout evaluation.",
+    "Char TF-IDF + LogisticRegression chosen for small-data robustness and local/fast inference."
+  ]
+}

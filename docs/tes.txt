@@ -1,0 +1,24 @@
+Dokumentasi sudah saya buat dalam format Markdown:
+
+- **File:** `docs/panduan-penggunaan.md`
+
+Isi dokumentasinya mencakup:
+
+1. **Gambaran singkat** aplikasi (MVP analisis statis Malicious JS, RULE-ONLY, tanpa eksekusi kode).
+2. **Prasyarat** (Python/PostgreSQL/browser/Docker opsional).
+3. **Cara menjalankan aplikasi**
+   - Menyiapkan `.env`
+   - Menjalankan PostgreSQL (opsi Docker / Postgres lokal)
+   - Menjalankan backend FastAPI (`uvicorn`)
+   - URL yang dibuka (UI `/`, Swagger `/docs`, health `/api/v1/health`)
+4. **Cara mendapatkan Local Token** (lihat dari `.env` atau generate baru dengan `backend/scripts/generate_local_token.py`).
+5. **Cara penggunaan langkah demi langkah** (tempel token → isi metadata/kode → Analisis → baca hasil → lihat/hapus riwayat → cleanup retensi).
+6. **Semua bagian yang ada di website (UI)**, dijelaskan satu per satu:
+   - **Header/Judul** (judul, subjudul, link API Docs)
+   - **Panel Input Analisis (kiri)**: Local Token, Filename, Source URL, textarea Kode JavaScript, tombol `Analisis`, `Contoh Benign`, `Contoh Mencurigakan`, `Bersihkan`, dan teks Status
+   - **Panel Hasil Analisis (kanan)**: badge Verdict, Risk Score, Confidence, Mode, Alasan/Bukti Aturan, Ringkasan Fitur (AST/indikator)
+   - **Panel Riwayat Scan (bawah)**: tombol `Refresh`, `Cleanup Retensi`, kotak Statistik, tabel riwayat (ID/Waktu/Verdict/Risk/Conf/File-URL/Hash/Aksi), tombol `Lihat` dan `Hapus`
+7. **Cara membaca hasil** (arti Benign/Unknown/Malicious + contoh indikator).
+8. **Referensi endpoint API** (tabel method/endpoint/fungsi/auth).
+9. **Cara menjalankan test**.
+10. **Catatan & batasan MVP** (RULE-ONLY, statis, retensi, privasi `.env`/snippet).

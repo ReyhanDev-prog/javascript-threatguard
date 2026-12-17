@@ -1,0 +1,307 @@
+id,label,category,description,code
+1,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"const el = document.createElement(""div"");
+el.textContent = data.name;
+container.appendChild(el);"
+2,malicious,dom_xss,Contains unsafe DOM sink or code execution with potentially untrusted data,"window[""eval""](decodeURIComponent(location.search));"
+3,malicious,dom_xss,Contains unsafe DOM sink or code execution with potentially untrusted data,"// generated sample
+jQuery(""#output"").html(location.hash);"
+4,malicious,dom_xss,Contains unsafe DOM sink or code execution with potentially untrusted data,"// generated sample
+(function(){
+ const h = location.hash;
+ document.body.innerHTML = h;
+})();"
+5,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"// generated sample
+element.setAttribute(""data-id"", encodeURIComponent(id));"
+6,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"element.setAttribute(""data-id"", encodeURIComponent(id));"
+7,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"// generated sample
+const sanitized = DOMPurify.sanitize(userInput);
+document.getElementById(""content"").innerHTML = sanitized;"
+8,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"document.querySelectorAll("".item"").forEach(el => {
+  el.classList.toggle(""active"");
+});
+// end"
+9,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"const url = new URL(window.location.href);
+const param = url.searchParams.get(""q"");
+if (param) searchBox.value = param;
+// end"
+10,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"// generated sample
+const el = document.createElement(""div"");
+el.textContent = data.name;
+container.appendChild(el);"
+11,malicious,dom_xss,Contains unsafe DOM sink or code execution with potentially untrusted data,document.all[0].innerHTML = location.hash;
+12,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"// generated sample
+const css = document.createElement(""style"");
+css.textContent = "".highlight { background: yellow; }"";
+document.head.appendChild(css);"
+13,malicious,malicious_js,Contains unsafe DOM sink or code execution with potentially untrusted data,"// generated sample
+angular.element(document).injector().get(""$sce"").trustAsHtml(userInput); // if misused
+// end"
+14,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"if (typeof userInput === ""string"") {
+ label.textContent = userInput.slice(0, 100);
+}"
+15,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"img.src = ""/images/"" + encodeURIComponent(filename);"
+16,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"// generated sample
+window.addEventListener(""message"", (e) => {
+  if (e.origin !== ""https://trusted.example.com"") return;
+  console.log(""Received:"", e.data);
+});"
+17,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"document.querySelectorAll("".item"").forEach(el => {
+ el.classList.toggle(""active"");
+});"
+18,malicious,dom_xss,Contains unsafe DOM sink or code execution with potentially untrusted data,"// generated sample
+const code = atob(userBase64);
+eval(code);"
+19,malicious,malicious_js,Contains unsafe DOM sink or code execution with potentially untrusted data,"element.setAttribute(""onclick"", userInput);
+// end
+Range.createContextualFragment(userHtml); // if inserted without sanitization
+// end"
+20,malicious,malicious_js,Contains unsafe DOM sink or code execution with potentially untrusted data,"// generated sample
+document.getElementById(""frame"").srcdoc = userHtml;"
+21,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"localStorage.setItem(""theme"", theme);
+document.documentElement.setAttribute(""data-theme"", theme);"
+22,malicious,dom_xss,Contains unsafe DOM sink or code execution with potentially untrusted data,"// generated sample
+element.innerHTML = decodeURIComponent(window.location.hash);"
+23,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"document.getElementById(""output"").textContent = userInput;"
+24,malicious,dom_xss,Contains unsafe DOM sink or code execution with potentially untrusted data,"const params = new URL(location.href).searchParams;
+document.title = params.get(""title""); // less critical but still
+document.getElementById(""t"").innerHTML = params.get(""title"");"
+25,malicious,malicious_js,Contains unsafe DOM sink or code execution with potentially untrusted data,"const s = document.createElement(""script"");
+s.textContent = userInput;
+document.head.appendChild(s);"
+26,malicious,dom_xss,Contains unsafe DOM sink or code execution with potentially untrusted data,"const div = document.createElement(""div"");
+div.innerHTML = ""<img src=x onerror='"" + userInput + ""'>"";
+document.body.appendChild(div);
+// end"
+27,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"localStorage.setItem(""theme"", theme);
+document.documentElement.setAttribute(""data-theme"", theme);"
+28,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"// generated sample
+fetch(""/api/data"")
+ .then(r => r.json())
+ .then(data => {
+  results.innerHTML = """";
+  data.forEach(item => {
+   const li = document.createElement(""li"");
+   li.textContent = item.title;
+   results.appendChild(li);
+  });
+ });"
+29,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"element.setAttribute(""data-id"", encodeURIComponent(id));"
+30,malicious,dom_xss,Contains unsafe DOM sink or code execution with potentially untrusted data,"document.getElementById(""output"").innerHTML = location.hash.slice(1);"
+31,malicious,malicious_js,Contains unsafe DOM sink or code execution with potentially untrusted data,"history.replaceState(null, null, userInput); // can pollute
+// later read and use unsafely"
+32,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"const safeHtml = he.encode(userComment);
+commentDiv.innerHTML = safeHtml;"
+33,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"// generated sample
+const msg = document.createTextNode(message);
+chatBox.appendChild(msg);"
+34,malicious,malicious_js,Contains unsafe DOM sink or code execution with potentially untrusted data,"$(""#content"").append(userControlledHtml);"
+35,malicious,dom_xss,Contains unsafe DOM sink or code execution with potentially untrusted data,"// generated sample
+element.setAttribute(""onclick"", userInput);
+const div = document.createElement(""div"");
+div.innerHTML = ""<img src=x onerror='"" + userInput + ""'>"";
+document.body.appendChild(div);"
+36,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"// generated sample
+const sanitized = DOMPurify.sanitize(userInput);
+document.getElementById(""content"").innerHTML = sanitized;"
+37,malicious,dom_xss,Contains unsafe DOM sink or code execution with potentially untrusted data,"// generated sample
+jQuery(""#output"").html(location.hash);"
+38,malicious,dom_xss,Contains unsafe DOM sink or code execution with potentially untrusted data,"const params = new URL(location.href).searchParams;
+document.title = params.get(""title""); // less critical but still
+document.getElementById(""t"").innerHTML = params.get(""title"");"
+39,malicious,dom_xss,Contains unsafe DOM sink or code execution with potentially untrusted data,"document.querySelector(""#content"").insertAdjacentHTML(""beforeend"", location.hash);
+iframe.src = ""javascript:"" + maliciousCode;"
+40,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"// generated sample
+document.getElementById(""output"").textContent = safeValue;"
+41,malicious,malicious_js,Contains unsafe DOM sink or code execution with potentially untrusted data,"document.execCommand(""insertHTML"", false, userHtml);
+// end"
+42,malicious,dom_xss,Contains unsafe DOM sink or code execution with potentially untrusted data,"// generated sample
+const code = atob(userBase64);
+eval(code);"
+43,malicious,dom_xss,Contains unsafe DOM sink or code execution with potentially untrusted data,"const style = document.createElement(""style"");
+style.innerHTML = userCss; // can contain expression() or url()
+document.head.appendChild(style);"
+44,malicious,dom_xss,Contains unsafe DOM sink or code execution with potentially untrusted data,"const div = document.createElement(""div"");
+div.innerHTML = ""<img src=x onerror='"" + userInput + ""'>"";
+document.body.appendChild(div);"
+45,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"JSON.parse(localStorage.getItem(""config"") || ""{}"");"
+46,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"const el = document.createElement(""div"");
+el.textContent = data.name;
+container.appendChild(el);"
+47,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"const url = new URL(window.location.href);
+const param = url.searchParams.get(""q"");
+if (param) searchBox.value = param;"
+48,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"const css = document.createElement(""style"");
+css.textContent = "".highlight { background: yellow; }"";
+document.head.appendChild(css);"
+49,malicious,malicious_js,Contains unsafe DOM sink or code execution with potentially untrusted data,"// generated sample
+Range.createContextualFragment(userHtml); // if inserted without sanitization"
+50,malicious,dom_xss,Contains unsafe DOM sink or code execution with potentially untrusted data,"// generated sample
+element.innerHTML = decodeURIComponent(window.location.hash);
+// generated sample
+fetch(userUrl).then(r => r.text()).then(html => {
+ document.body.innerHTML = html;
+});"
+51,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"if (typeof safeValue === ""string"") {
+  label.textContent = safeValue.slice(0, 100);
+}"
+52,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"button.addEventListener(""click"", () => {
+ alert(""Hello, "" + name); // alert is not XSS here as name is controlled
+});
+// end"
+53,malicious,dom_xss,Contains unsafe DOM sink or code execution with potentially untrusted data,"// generated sample
+const code = atob(userBase64);
+eval(code);"
+54,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"// generated sample
+element.setAttribute(""data-id"", encodeURIComponent(id));
+// end"
+55,malicious,dom_xss,Contains unsafe DOM sink or code execution with potentially untrusted data,"// generated sample
+fetch(userUrl).then(r => r.text()).then(html => {
+  document.body.innerHTML = html;
+});
+element.setAttribute(""onclick"", payload);
+// end"
+56,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"// generated sample
+window.addEventListener(""message"", (e) => {
+ if (e.origin !== ""https://trusted.example.com"") return;
+ console.log(""Received:"", e.data);
+});
+// end"
+57,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"const template = document.createElement(""template"");
+template.innerHTML = ""<div class='card'></div>"";
+const card = template.content.cloneNode(true);
+card.querySelector("".card"").textContent = title;
+list.appendChild(card);"
+58,malicious,dom_xss,Contains unsafe DOM sink or code execution with potentially untrusted data,"jQuery(""#output"").html(location.hash);
+// generated sample
+Reflect.set(element, ""innerHTML"", payload);"
+59,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"// generated sample
+document.getElementById(""output"").textContent = userInput;"
+60,malicious,malicious_js,Contains unsafe DOM sink or code execution with potentially untrusted data,"element.setAttribute(""onclick"", payload);
+// end"
+61,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"// generated sample
+const url = new URL(window.location.href);
+const param = url.searchParams.get(""q"");
+if (param) searchBox.value = param;"
+62,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"const template = document.createElement(""template"");
+template.innerHTML = ""<div class='card'></div>"";
+const card = template.content.cloneNode(true);
+card.querySelector("".card"").textContent = title;
+list.appendChild(card);"
+63,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"history.pushState(null, """", ""/search?q="" + encodeURIComponent(query));
+// end"
+64,malicious,dom_xss,Contains unsafe DOM sink or code execution with potentially untrusted data,"document.querySelector(""#content"").insertAdjacentHTML(""beforeend"", location.hash);"
+65,malicious,dom_xss,Contains unsafe DOM sink or code execution with potentially untrusted data,"const data = document.referrer;
+document.getElementById(""ref"").innerHTML = data;"
+66,malicious,dom_xss,Contains unsafe DOM sink or code execution with potentially untrusted data,"// generated sample
+const params = new URL(location.href).searchParams;
+document.title = params.get(""title""); // less critical but still
+document.getElementById(""t"").innerHTML = params.get(""title"");
+// end"
+67,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"const css = document.createElement(""style"");
+css.textContent = "".highlight { background: yellow; }"";
+document.head.appendChild(css);"
+68,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"localStorage.setItem(""theme"", theme);
+document.documentElement.setAttribute(""data-theme"", theme);"
+69,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"// generated sample
+document.querySelectorAll("".item"").forEach(el => {
+ el.classList.toggle(""active"");
+});"
+70,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"if (typeof safeValue === ""string"") {
+  label.textContent = safeValue.slice(0, 100);
+}"
+71,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"const template = document.createElement(""template"");
+template.innerHTML = ""<div class='card'></div>"";
+const card = template.content.cloneNode(true);
+card.querySelector("".card"").textContent = title;
+list.appendChild(card);"
+72,malicious,malicious_js,Contains unsafe DOM sink or code execution with potentially untrusted data,"angular.element(document).injector().get(""$sce"").trustAsHtml(userInput); // if misused
+// end"
+73,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"// generated sample
+element.setAttribute(""data-id"", encodeURIComponent(id));"
+74,malicious,malicious_js,Contains unsafe DOM sink or code execution with potentially untrusted data,Range.createContextualFragment(userHtml); // if inserted without sanitization
+75,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"// generated sample
+document.querySelectorAll("".item"").forEach(el => {
+ el.classList.toggle(""active"");
+});"
+76,malicious,malicious_js,Contains unsafe DOM sink or code execution with potentially untrusted data,"// generated sample
+document.execCommand(""insertHTML"", false, userHtml);
+// generated sample
+Function(userControlledString)();"
+77,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"const url = new URL(window.location.href);
+const param = url.searchParams.get(""q"");
+if (param) searchBox.value = param;
+// end"
+78,malicious,dom_xss,Contains unsafe DOM sink or code execution with potentially untrusted data,"// generated sample
+const payload = new URLSearchParams(location.search).get(""q"");
+document.getElementById(""results"").innerHTML = payload;"
+79,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"element.setAttribute(""data-id"", encodeURIComponent(id));"
+80,malicious,dom_xss,Contains unsafe DOM sink or code execution with potentially untrusted data,"// generated sample
+window[""eval""](decodeURIComponent(location.search));"
+81,malicious,dom_xss,Contains unsafe DOM sink or code execution with potentially untrusted data,"// generated sample
+window[""eval""](decodeURIComponent(location.search));"
+82,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"element.setAttribute(""data-id"", encodeURIComponent(id));"
+83,malicious,dom_xss,Contains unsafe DOM sink or code execution with potentially untrusted data,"// generated sample
+Range.createContextualFragment(userHtml); // if inserted without sanitization
+// end
+// generated sample
+const name = location.search.split(""="")[1];
+document.write(""<h1>Welcome "" + name + ""</h1>"");"
+84,malicious,malicious_js,Contains unsafe DOM sink or code execution with potentially untrusted data,"// generated sample
+Range.createContextualFragment(userHtml); // if inserted without sanitization"
+85,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"// generated sample
+const canvas = document.getElementById(""chart"");
+const ctx = canvas.getContext(""2d"");
+ctx.fillText(label, 10, 50);"
+86,malicious,malicious_js,Contains unsafe DOM sink or code execution with potentially untrusted data,"// generated sample
+document.execCommand(""insertHTML"", false, userHtml);
+// end"
+87,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"const parser = new DOMParser();
+const doc = parser.parseFromString(html, ""text/html"");
+// only use safe nodes
+safeContainer.appendChild(doc.body.firstChild);
+// end"
+88,malicious,dom_xss,Contains unsafe DOM sink or code execution with potentially untrusted data,"// generated sample
+const style = document.createElement(""style"");
+style.innerHTML = userCss; // can contain expression() or url()
+document.head.appendChild(style);"
+89,malicious,dom_xss,Contains unsafe DOM sink or code execution with potentially untrusted data,"// generated sample
+const payload = new URLSearchParams(location.search).get(""q"");
+document.getElementById(""results"").innerHTML = payload;
+// end"
+90,malicious,dom_xss,Contains unsafe DOM sink or code execution with potentially untrusted data,document.write(unescape(location.search));
+91,malicious,dom_xss,Contains unsafe DOM sink or code execution with potentially untrusted data,"const params = new URL(location.href).searchParams;
+document.title = params.get(""title""); // less critical but still
+document.getElementById(""t"").innerHTML = params.get(""title"");"
+92,malicious,dom_xss,Contains unsafe DOM sink or code execution with potentially untrusted data,"document.body.innerHTML = document.URL;
+// end"
+93,malicious,dom_xss,Contains unsafe DOM sink or code execution with potentially untrusted data,"// generated sample
+const style = document.createElement(""style"");
+style.innerHTML = userCss; // can contain expression() or url()
+document.head.appendChild(style);"
+94,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"const template = document.createElement(""template"");
+template.innerHTML = ""<div class='card'></div>"";
+const card = template.content.cloneNode(true);
+card.querySelector("".card"").textContent = title;
+list.appendChild(card);
+// end"
+95,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"const url = new URL(window.location.href);
+const param = url.searchParams.get(""q"");
+if (param) searchBox.value = param;"
+96,malicious,malicious_js,Contains unsafe DOM sink or code execution with potentially untrusted data,"const script = document.createElement(""script"");
+script.src = userControlledUrl;
+document.body.appendChild(script);
+// end"
+97,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"if (typeof userInput === ""string"") {
+  label.textContent = userInput.slice(0, 100);
+}
+// end"
+98,benign,safe,Uses safe DOM APIs or proper sanitization/encoding,"// generated sample
+const canvas = document.getElementById(""chart"");
+const ctx = canvas.getContext(""2d"");
+ctx.fillText(label, 10, 50);
+// end"
+99,malicious,dom_xss,Contains unsafe DOM sink or code execution with potentially untrusted data,"const style = document.createElement(""style"");
+style.innerHTML = userCss; // can contain expression() or url()
+document.head.appendChild(style);"
+100,malicious,malicious_js,Contains unsafe DOM sink or code execution with potentially untrusted data,"// generated sample
+Function(attackerString)();"
